@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}token-display{% endblock %}
+
+{% block content %}
+<div class="token-display-container">
+    <!-- Department selector -->
+    <div class="card" style="margin-bottom: var(--spacing-xl);">
+        <div class="card-body" style="display: flex; align-items: center; gap: var(--spacing-lg);">
+            <label class="form-label" style="margin: 0;">Department:</label>
+            <select id="department-select" class="form-select" style="width: 300px;">
+                <option value="">All Departments</option>
+                {% for dept in departments %}
+                <option value="{{ dept.id }}" {% if selected_department==dept.id|stringformat:"s" %}selected{% endif %}>
+                    {{ dept.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <!-- Current Token -->
+    <div class="current-token" id="current-token">
+        <div class="current-token-label">Now Serving</div>
+        <div class="current-token-number">---</div>
+        <div class="current-token-counter">Waiting for patients</div>
+    </div>
+
+    <!-- Called Tokens -->
+    <h3 style="margin-bottom: var(--spacing-md); color: var(--color-text-secondary);">
+        🔔 Please Proceed To
+    </h3>
+    <div class="called-tokens" id="called-tokens">
+        <p style="color: var(--color-text-muted);">No called tokens</p>
+    </div>
+
+    <!-- Waiting Queue -->
+    <div class="waiting-queue">
+        <h3 class="waiting-queue-title">📋 Waiting Queue</h3>
+        <div class="waiting-list" id="waiting-list">
+            <p style="color: var(--color-text-muted);">No waiting tokens</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid" style="margin-top: var(--spacing-xl);">
+        <div class="stat-card">
+            <div class="stat-value" id="stat-total_today">0</div>
+            <div class="stat-label">Total Issued</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-waiting">0</div>
+            <div class="stat-label">Waiting</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-completed">0</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const departmentSelect = document.getElementById('department-select');
+        let selectedDepartment = departmentSelect.value;
+
+        // Start token queue refresh
+        HMS.TokenQueue.start(selectedDepartment, {{ refresh_interval }});
+
+    // Handle department change
+    departmentSelect.addEventListener('change', function () {
+        selectedDepartment = this.value;
+        HMS.TokenQueue.stop();
+        HMS.TokenQueue.start(selectedDepartment, {{ refresh_interval }});
+
+    // Update URL
+    const url = new URL(window.location);
+    if (selectedDepartment) {
+        url.searchParams.set('department', selectedDepartment);
+    } else {
+        url.searchParams.delete('department');
+    }
+    window.history.replaceState({}, '', url);
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 14h12v8H6z" />
+            </svg>
+            Printers
+        </h1>
+        <div>
+            <button class="btn btn-primary btn-sm" id="add-printer-btn">Add New Printer</button>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="card">
+            <div class="card-header">
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <h3 class="card-title" style="margin: 0;">Printers List</h3>
+                    <div id="printers-columns"></div>
+                    <div class="input-with-icon">
+                        <span class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                        </span>
+                        <input type="text" id="printers-search" class="form-input form-input-sm table-search-input"
+                            placeholder="Search printers...">
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="printers-grid resizable-grid" id="printers-resizable">
+                    <div class="printers-list" id="printers-list-panel">
+                        <div id="printers-table"></div>
+                    </div>
+                    <div class="resize-handle" id="printers-resize-handle" title="Drag to resize"></div>
+                    <div class="printers-detail">
+                        <div class="detail-section printer-detail-section">
+                            <h3 class="detail-title">Printer Details</h3>
+                            <form id="printer-form" class="compact-form">
+                                <div class="form-grid">
+                                    <div>
+                                        <label class="form-label" for="printer-name">Printer Name</label>
+                                        <input id="printer-name" class="form-input" required
+                                            placeholder="e.g., Lab Zebra 01">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-model">Model</label>
+                                        <input id="printer-model" class="form-input" placeholder="e.g., Zebra ZD621">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-ip">IP Address / Host</label>
+                                        <input id="printer-ip" class="form-input" placeholder="e.g., 192.168.1.100">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-port">Port</label>
+                                        <input id="printer-port" class="form-input" placeholder="e.g., 9100">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-status">Status</label>
+                                        <select id="printer-status" class="form-select">
+                                            <option value="active">Active</option>
+                                            <option value="inactive">Inactive</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-formats">Supported Formats
+                                            (comma)</label>
+                                        <input id="printer-formats" class="form-input" placeholder="ZPL, TSPL">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-created-at">Created At</label>
+                                        <input id="printer-created-at" class="form-input" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-created-by">Created By</label>
+                                        <input id="printer-created-by" class="form-input" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-updated-at">Updated At</label>
+                                        <input id="printer-updated-at" class="form-input" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="printer-modified-by">Modified By</label>
+                                        <input id="printer-modified-by" class="form-input" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary btn-sm">Save Printer</button>
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                        id="printer-clear-btn">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="detail-section printer-detail-section">
+                            <h3 class="detail-title">Print Server</h3>
+                            <div class="form-grid compact-form">
+                                <div>
+                                    <label class="form-label" for="print-server-url">Server URL</label>
+                                    <input id="print-server-url" class="form-input" placeholder="http://localhost:8001">
+                                </div>
+                                <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
+                                    <button class="btn btn-secondary btn-sm" id="print-server-test">Test</button>
+                                    <button class="btn btn-secondary btn-sm" id="print-server-save">Save</button>
+                                </div>
+                            </div>
+                            <div id="print-server-status" class="form-hint">Status: Not connected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: var(--spacing-md);">
+            <div class="card-header">
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <h3 class="card-title" style="margin: 0;">Print Jobs</h3>
+                    <div id="print-jobs-columns"></div>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div id="print-jobs-table"></div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: var(--spacing-md);">
+            <div class="card-header">
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <h3 class="card-title" style="margin: 0;">Print Logs</h3>
+                    <div id="print-logs-columns"></div>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div id="print-logs-table"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let selectedPrinterId = null;
+        const resizable = document.getElementById('printers-resizable');
+        const listPanel = document.getElementById('printers-list-panel');
+        const resizeHandle = document.getElementById('printers-resize-handle');
+        const resizableKey = 'hms_printers_split';
+        const resizableBackendKey = 'ptinters_split';
+
+        function applyStoredSplit() {
+            try {
+                const raw = localStorage.getItem(resizableKey);
+                if (!raw) return;
+                const value = parseInt(raw, 10);
+                if (!Number.isFinite(value)) return;
+                listPanel.style.flexBasis = `${value}px`;
+            } catch (e) { }
+        }
+
+        function loadBackendSplit() {
+            fetch(`/api/settings/user-settings/${encodeURIComponent(resizableBackendKey)}/`, {
+                credentials: 'same-origin'
+            })
+                .then(resp => resp.ok ? resp.json() : null)
+                .then(payload => {
+                    if (!payload || !payload.data) return;
+                    const value = parseInt(payload.data.width, 10);
+                    if (!Number.isFinite(value)) return;
+                    listPanel.style.flexBasis = `${value}px`;
+                    try {
+                        localStorage.setItem(resizableKey, value.toString());
+                    } catch (e) { }
+                })
+                .catch(() => { });
+        }
+
+        function enableResize() {
+            if (!resizeHandle || !listPanel || !resizable) return;
+            let startX = 0;
+            let startWidth = 0;
+
+            resizeHandle.addEventListener('mousedown', function (e) {
+                startX = e.clientX;
+                startWidth = listPanel.getBoundingClientRect().width;
+                document.body.classList.add('resizing');
+
+                function onMove(ev) {
+                    const delta = ev.clientX - startX;
+                    const newWidth = Math.max(240, Math.min(720, startWidth + delta));
+                    listPanel.style.flexBasis = `${newWidth}px`;
+                }
+
+                function onUp() {
+                    document.body.classList.remove('resizing');
+                    const finalWidth = Math.round(listPanel.getBoundingClientRect().width);
+                    try {
+                        localStorage.setItem(resizableKey, finalWidth.toString());
+                    } catch (e) { }
+                    HMS.fetchWithCSRF(`/api/settings/user-settings/${encodeURIComponent(resizableBackendKey)}/`, {
+                        method: 'PUT',
+                        body: JSON.stringify({ data: { width: finalWidth } })
+                    }).catch(() => { });
+                    document.removeEventListener('mousemove', onMove);
+                    document.removeEventListener('mouseup', onUp);
+                }
+
+                document.addEventListener('mousemove', onMove);
+                document.addEventListener('mouseup', onUp);
+            });
+        }
+
+        applyStoredSplit();
+        loadBackendSplit();
+        enableResize();
+
+        const printersTable = HMS.createTable('#printers-table', {
+            ajaxURL: '/api/ptinters/printers/',
+            paginationSize: 10,
+            selectable: 1,
+            layout: "fitDataStretch",
+            columns: [
+                { title: "Name", field: "name", width: 160 },
+                { title: "Model", field: "model", width: 140 },
+                {
+                    title: "Status",
+                    field: "status",
+                    width: 90,
+                    formatter: function (cell) {
+                        const value = (cell.getValue() || '').toString().toLowerCase();
+                        if (value === 'active') return 'Active';
+                        if (value === 'inactive') return 'Inactive';
+                        return value ? value.charAt(0).toUpperCase() + value.slice(1) : '';
+                    }
+                },
+                {
+                    title: "Actions",
+                    formatter: function (cell) {
+                        const data = cell.getData();
+                        return `
+                        <div style="display: flex; gap: 4px; justify-content: center;">
+                            <button class="btn btn-sm btn-secondary" data-action="copy" data-id="${data.id}" title="Copy">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-sm btn-secondary" data-action="delete" data-id="${data.id}" title="Delete">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+                                </svg>
+                            </button>
+                        </div>
+                        `;
+                    },
+                    width: 80,
+                    hozAlign: "center",
+                    headerSort: false
+                },
+            ],
+            tableBuilt: function () {
+                hideAuditColumns(this);
+            },
+            dataLoaded: function () {
+                hideAuditColumns(this);
+            }
+        });
+
+        function hideAuditColumns(table) {
+            const auditFields = ['created_at', 'created_by_name', 'updated_at', 'modified_by_name'];
+            auditFields.forEach(field => {
+                try {
+                    table.hideColumn(field);
+                } catch (e) { }
+            });
+        }
+
+        HMS.createColumnToggle('#printers-columns', printersTable);
+        printersTable.on("rowClick", function (e, row) {
+            printersTable.deselectRow();
+            row.select();
+            const data = row.getData();
+            loadPrinterForm(data);
+            refreshPrinterJobsAndLogs(data.id);
+        });
+        printersTable.on("rowSelected", function (row) {
+            const data = row.getData();
+            loadPrinterForm(data);
+            refreshPrinterJobsAndLogs(data.id);
+        });
+        printersTable.on("columnVisibilityChanged", function () {
+            printersTable.redraw(true);
+        });
+
+        const jobsTable = HMS.createTable('#print-jobs-table', {
+            ajaxURL: '/api/ptinters/jobs/',
+            paginationSize: 5,
+            columns: [
+                { title: "Job ID", field: "job_id", width: 160 },
+                { title: "Printer", field: "printer_name", width: 140 },
+                { title: "Label", field: "label_name", width: 160 },
+                { title: "Status", field: "status", width: 110 },
+                { title: "Copies", field: "copies", width: 80 },
+                {
+                    title: "Created",
+                    field: "created_at",
+                    formatter: function (cell) { return HMS.formatDateTime(cell.getValue()); },
+                    width: 160
+                },
+            ],
+        });
+
+        const logsTable = HMS.createTable('#print-logs-table', {
+            ajaxURL: '/api/ptinters/logs/',
+            paginationSize: 5,
+            columns: [
+                { title: "Level", field: "log_level", width: 90 },
+                { title: "Message", field: "message", minWidth: 200 },
+                { title: "Printer", field: "printer_name", width: 140 },
+                { title: "Job ID", field: "job_id_display", width: 160 },
+                {
+                    title: "Recorded",
+                    field: "recorded_at",
+                    formatter: function (cell) { return HMS.formatDateTime(cell.getValue()); },
+                    width: 160
+                },
+            ],
+        });
+        HMS.createColumnToggle('#print-jobs-columns', jobsTable);
+        HMS.createColumnToggle('#print-logs-columns', logsTable);
+
+        function refreshPrinterJobsAndLogs(printerId) {
+            if (!printerId) {
+                jobsTable.setData('/api/ptinters/jobs/');
+                logsTable.setData('/api/ptinters/logs/');
+                return;
+            }
+            jobsTable.setData('/api/ptinters/jobs/?printer=' + printerId);
+            logsTable.setData('/api/ptinters/logs/?printer=' + printerId);
+        }
+
+        document.getElementById('printers-search').addEventListener('input', HMS.debounce(function (e) {
+            printersTable.setData('/api/ptinters/printers/?search=' + e.target.value);
+        }, 300));
+
+        document.getElementById('add-printer-btn').addEventListener('click', function () {
+            selectedPrinterId = null;
+            document.getElementById('printer-form').reset();
+        });
+
+        document.getElementById('printer-clear-btn').addEventListener('click', function () {
+            selectedPrinterId = null;
+            document.getElementById('printer-form').reset();
+            document.getElementById('printer-created-at').value = '';
+            document.getElementById('printer-created-by').value = '';
+            document.getElementById('printer-updated-at').value = '';
+            document.getElementById('printer-modified-by').value = '';
+        });
+
+        document.getElementById('printers-table').addEventListener('click', function (e) {
+            const target = e.target.closest('button[data-action]');
+            if (!target) return;
+            const action = target.dataset.action;
+            const id = target.dataset.id;
+            if (action === 'copy') {
+                const row = printersTable.getRow(id);
+                if (!row) return;
+                const data = row.getData();
+                const payload = {
+                    name: (data.name || 'Printer') + ' Copy',
+                    model: data.model || '',
+                    ip_address: data.ip_address || '',
+                    port: data.port || '',
+                    status: data.status || 'inactive',
+                    supported_formats: data.supported_formats || []
+                };
+                HMS.fetchWithCSRF('/api/ptinters/printers/', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                })
+                    .then(() => {
+                        HMS.showNotification('Printer copied.', 'success');
+                        printersTable.setData();
+                    })
+                    .catch(() => HMS.showNotification('Failed to copy printer.', 'error'));
+            }
+            if (action === 'delete') {
+                if (!confirm('Delete this printer?')) return;
+                HMS.fetchWithCSRF('/api/ptinters/printers/' + id + '/', { method: 'DELETE' })
+                    .then(() => {
+                        HMS.showNotification('Printer deleted.', 'success');
+                        printersTable.setData();
+                    })
+                    .catch(() => HMS.showNotification('Failed to delete printer.', 'error'));
+            }
+        });
+
+        function loadPrinterForm(data) {
+            selectedPrinterId = data.id;
+            document.getElementById('printer-name').value = data.name || '';
+            document.getElementById('printer-model').value = data.model || '';
+            document.getElementById('printer-ip').value = data.ip_address || '';
+            document.getElementById('printer-port').value = data.port || '';
+            document.getElementById('printer-status').value = data.status || 'inactive';
+            document.getElementById('printer-formats').value = (data.supported_formats || []).join(', ');
+            document.getElementById('printer-created-at').value = data.created_at ? HMS.formatDateTime(data.created_at) : '';
+            document.getElementById('printer-created-by').value = data.created_by_name || '';
+            document.getElementById('printer-updated-at').value = data.updated_at ? HMS.formatDateTime(data.updated_at) : '';
+            document.getElementById('printer-modified-by').value = data.modified_by_name || '';
+        }
+
+        document.getElementById('printer-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('printer-name').value.trim(),
+                model: document.getElementById('printer-model').value.trim(),
+                ip_address: document.getElementById('printer-ip').value.trim(),
+                port: document.getElementById('printer-port').value.trim(),
+                status: document.getElementById('printer-status').value,
+                supported_formats: document.getElementById('printer-formats').value
+                    .split(',')
+                    .map(v => v.trim())
+                    .filter(Boolean)
+            };
+
+            const url = selectedPrinterId
+                ? '/api/ptinters/printers/' + selectedPrinterId + '/'
+                : '/api/ptinters/printers/';
+            const method = selectedPrinterId ? 'PATCH' : 'POST';
+
+            HMS.fetchWithCSRF(url, {
+                method,
+                body: JSON.stringify(payload)
+            })
+                .then(response => response.json())
+                .then(() => {
+                    HMS.showNotification('Printer saved.', 'success');
+                    printersTable.setData();
+                })
+                .catch(() => HMS.showNotification('Failed to save printer.', 'error'));
+        });
+
+        const serverInput = document.getElementById('print-server-url');
+        const serverStatus = document.getElementById('print-server-status');
+        serverInput.value = localStorage.getItem('printServerUrl') || '';
+
+        function setServerStatus(text, type) {
+            serverStatus.textContent = text;
+            serverStatus.className = 'form-hint ' + (type || '');
+        }
+
+        document.getElementById('print-server-save').addEventListener('click', function () {
+            localStorage.setItem('printServerUrl', serverInput.value.trim());
+            setServerStatus('Status: Saved', 'success');
+        });
+
+        document.getElementById('print-server-test').addEventListener('click', function () {
+            const url = serverInput.value.trim();
+            if (!url) {
+                setServerStatus('Status: Enter a server URL.', 'error');
+                return;
+            }
+            setServerStatus('Status: Checking...', '');
+            fetch(url + '/health', { method: 'GET' })
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .then(() => setServerStatus('Status: Connected', 'success'))
+                .catch(() => setServerStatus('Status: Connection failed', 'error'));
+        });
+    });
+</script>
+{% endblock %}

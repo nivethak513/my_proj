@@ -1,0 +1,604 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 2v2" />
+                <path d="M5 2v2" />
+                <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+                <path d="M8 15a6 6 0 0 0 12 0v-3" />
+                <circle cx="20" cy="10" r="2" />
+            </svg>
+            Clinical
+        </h1>
+    </div>
+
+    <div class="page-content">
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="notes">Doctor Notes</button>
+            <button class="tab-btn" data-tab="diagnoses">Diagnoses</button>
+            <button class="tab-btn" data-tab="procedures">Procedures</button>
+            <button class="tab-btn" data-tab="vitals">Vitals</button>
+            <button class="tab-btn" data-tab="meds">Meds</button>
+        </div>
+
+        <div class="tab-content active" id="notes-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="input-icon">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                            <input type="text" id="clinical-notes-search"
+                                class="form-input form-input-sm table-search-input"
+                                placeholder="Search by patient, visit #, title...">
+                            <span class="input-clear" onclick="HMS.clearSearch('clinical-notes-search')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-sm" id="add-note-btn">Add Doctor Note</button>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="clinical-note-panel"
+                        style="display: none; padding: var(--spacing-md); border-bottom: 1px solid var(--color-border); background: var(--color-bg-white); font-size: 11px;">
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                            <h4 id="clinical-note-panel-title" style="margin: 0; font-size: 13px;">Doctor Note</h4>
+                            <button class="btn btn-secondary btn-sm" id="close-note-panel">Close</button>
+                        </div>
+
+                        <div id="note-view" style="display: none;">
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                                <div><strong>Patient:</strong> <span id="note-view-patient">-</span></div>
+                                <div><strong>Visit #:</strong> <span id="note-view-visit">-</span></div>
+                                <div><strong>Type:</strong> <span id="note-view-type">-</span></div>
+                                <div><strong>Status:</strong> <span id="note-view-status">-</span></div>
+                                <div><strong>Author:</strong> <span id="note-view-author">-</span></div>
+                                <div><strong>Date:</strong> <span id="note-view-date">-</span></div>
+                            </div>
+                            <div style="margin-bottom: var(--spacing-sm);">
+                                <label class="form-label">Title</label>
+                                <div class="form-input" id="note-view-title" style="height: auto;">-</div>
+                            </div>
+                            <div>
+                                <label class="form-label">Content</label>
+                                <div class="form-textarea" id="note-view-content"
+                                    style="min-height: 120px; white-space: pre-wrap;"></div>
+                            </div>
+                            <div id="note-view-soap" style="display: none; margin-top: var(--spacing-sm);">
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label">Subjective</label>
+                                    <div class="form-textarea" id="note-view-subjective"
+                                        style="min-height: 90px; white-space: pre-wrap;"></div>
+                                </div>
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label">Objective</label>
+                                    <div class="form-textarea" id="note-view-objective"
+                                        style="min-height: 90px; white-space: pre-wrap;"></div>
+                                </div>
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label">Assessment</label>
+                                    <div class="form-textarea" id="note-view-assessment"
+                                        style="min-height: 90px; white-space: pre-wrap;"></div>
+                                </div>
+                                <div>
+                                    <label class="form-label">Plan</label>
+                                    <div class="form-textarea" id="note-view-plan"
+                                        style="min-height: 90px; white-space: pre-wrap;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="note-add-form" style="display: none;">
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                                <div>
+                                    <label class="form-label" for="note-type">Note Type</label>
+                                    <select id="note-type" class="form-select">
+                                        <option value="soap">SOAP Note</option>
+                                        <option value="progress">Progress Note</option>
+                                        <option value="admission">Admission Note</option>
+                                        <option value="discharge">Discharge Note</option>
+                                        <option value="consultation">Consultation</option>
+                                        <option value="procedure">Procedure Note</option>
+                                        <option value="nursing">Nursing Note</option>
+                                        <option value="history_physical">History & Physical</option>
+                                        <option value="operative">Operative Note</option>
+                                        <option value="transfer">Transfer Note</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="note-title">Title</label>
+                                    <input id="note-title" class="form-input" placeholder="Title (optional)">
+                                </div>
+                            </div>
+                            <div style="margin-bottom: var(--spacing-sm);">
+                                <label class="form-label" for="note-content">Content</label>
+                                <textarea id="note-content" class="form-textarea" rows="4"
+                                    placeholder="Write the clinical note..." required></textarea>
+                            </div>
+                            <div id="note-soap-fields" style="display: none; margin-bottom: var(--spacing-sm);">
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label" for="note-subjective">Subjective</label>
+                                    <textarea id="note-subjective" class="form-textarea" rows="3"></textarea>
+                                </div>
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label" for="note-objective">Objective</label>
+                                    <textarea id="note-objective" class="form-textarea" rows="3"></textarea>
+                                </div>
+                                <div style="margin-bottom: var(--spacing-sm);">
+                                    <label class="form-label" for="note-assessment">Assessment</label>
+                                    <textarea id="note-assessment" class="form-textarea" rows="3"></textarea>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="note-plan">Plan</label>
+                                    <textarea id="note-plan" class="form-textarea" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button type="submit" class="btn btn-primary btn-sm">Save Note</button>
+                                <button type="button" class="btn btn-secondary btn-sm"
+                                    id="cancel-note-btn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="clinical-notes-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="diagnoses-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="input-icon">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                            <input type="text" id="clinical-diagnoses-search"
+                                class="form-input form-input-sm table-search-input"
+                                placeholder="Search ICD-10 code or description...">
+                            <span class="input-clear" onclick="HMS.clearSearch('clinical-diagnoses-search')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="clinical-diagnoses-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="procedures-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="input-icon">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                            <input type="text" id="clinical-procedures-search"
+                                class="form-input form-input-sm table-search-input"
+                                placeholder="Search procedure code or description...">
+                            <span class="input-clear" onclick="HMS.clearSearch('clinical-procedures-search')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="clinical-procedures-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="vitals-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="input-icon">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                            <input type="text" id="clinical-vitals-search"
+                                class="form-input form-input-sm table-search-input"
+                                placeholder="Search by patient or visit #...">
+                            <span class="input-clear" onclick="HMS.clearSearch('clinical-vitals-search')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="clinical-vitals-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="meds-tab">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="input-icon">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>
+                            <input type="text" id="clinical-meds-search"
+                                class="form-input form-input-sm table-search-input"
+                                placeholder="Search medication or order...">
+                            <span class="input-clear" onclick="HMS.clearSearch('clinical-meds-search')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="clinical-meds-table"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId + '-tab') {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        const queryParams = new URLSearchParams(window.location.search);
+        const baseParams = new URLSearchParams();
+        if (queryParams.get('patient')) {
+            baseParams.set('patient', queryParams.get('patient'));
+        }
+        if (queryParams.get('visit')) {
+            baseParams.set('visit', queryParams.get('visit'));
+        }
+
+        const buildUrl = (path, searchTerm = '') => {
+            const params = new URLSearchParams(baseParams);
+            if (searchTerm) {
+                params.set('search', searchTerm);
+            }
+            const query = params.toString();
+            return query ? `${path}?${query}` : path;
+        };
+
+        const hasPatientContext = baseParams.get('patient') && baseParams.get('visit');
+        const notesTable = HMS.createTable('#clinical-notes-table', {
+            ajaxURL: buildUrl('/api/clinical/notes/'),
+            columns: [
+                { title: "Date", field: "note_datetime", width: 150 },
+                { title: "Type", field: "note_type", width: 120 },
+                { title: "Status", field: "status", width: 110 },
+                { title: "Title", field: "title", minWidth: 180 },
+                { title: "Patient", field: "patient_name", width: 180 },
+                { title: "Visit #", field: "visit_number", width: 120 },
+                { title: "Author", field: "author_name", width: 160 },
+                {
+                    title: "Actions",
+                    formatter: function (cell) {
+                        const data = cell.getData();
+                        return `
+                        <div style="display: flex; gap: 4px; justify-content: center;">
+                            <button class="btn btn-sm btn-secondary" onclick="viewNote('${data.id}')" title="View Note">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    },
+                    width: 70,
+                    hozAlign: "center",
+                    headerSort: false
+                },
+            ],
+        });
+
+        const diagnosesTable = HMS.createTable('#clinical-diagnoses-table', {
+            ajaxURL: buildUrl('/api/clinical/diagnoses/'),
+            columns: [
+                { title: "Date", field: "diagnosed_at", width: 150 },
+                { title: "Code", field: "diagnosis_code", width: 120 },
+                { title: "Description", field: "diagnosis_short_description", minWidth: 240 },
+                { title: "Type", field: "diagnosis_type", width: 130 },
+                { title: "Status", field: "clinical_status", width: 120 },
+                { title: "Primary", field: "is_primary", width: 90 },
+                { title: "Patient", field: "patient_name", width: 180 },
+                { title: "Visit #", field: "visit_number", width: 120 },
+            ],
+        });
+
+        const proceduresTable = HMS.createTable('#clinical-procedures-table', {
+            ajaxURL: buildUrl('/api/clinical/procedures/'),
+            columns: [
+                { title: "Date", field: "procedure_date", width: 150 },
+                { title: "Code", field: "procedure_code", width: 120 },
+                { title: "Description", field: "procedure_short_description", minWidth: 240 },
+                { title: "Status", field: "status", width: 120 },
+                { title: "Location", field: "location", width: 140 },
+                { title: "Patient", field: "patient_name", width: 180 },
+                { title: "Visit #", field: "visit_number", width: 120 },
+            ],
+        });
+
+        const vitalsTable = HMS.createTable('#clinical-vitals-table', {
+            ajaxURL: buildUrl('/api/clinical/vitals/'),
+            columns: [
+                { title: "Observed", field: "observed_at", width: 160 },
+                { title: "Patient", field: "patient_name", width: 180 },
+                { title: "Visit #", field: "visit_number", width: 120 },
+                { title: "Temp", field: "temperature", width: 80 },
+                { title: "Pulse", field: "pulse", width: 80 },
+                { title: "RR", field: "respiratory_rate", width: 80 },
+                { title: "BP Sys", field: "blood_pressure_systolic", width: 90 },
+                { title: "BP Dia", field: "blood_pressure_diastolic", width: 90 },
+                { title: "SpO2", field: "oxygen_saturation", width: 80 },
+                { title: "Recorded By", field: "recorded_by_name", width: 160 },
+            ],
+        });
+
+        const medsTable = HMS.createTable('#clinical-meds-table', {
+            ajaxURL: buildUrl('/api/clinical/medication-orders/'),
+            columns: [
+                { title: "Order #", field: "order_number", width: 140 },
+                { title: "Medication", field: "medication_name", minWidth: 200 },
+                { title: "Dose", field: "dose", width: 100 },
+                { title: "Unit", field: "dose_unit", width: 80 },
+                { title: "Route", field: "route", width: 120 },
+                { title: "Frequency", field: "frequency", width: 120 },
+                { title: "Status", field: "status", width: 120 },
+                { title: "Patient", field: "patient_name", width: 180 },
+                { title: "Visit #", field: "visit_number", width: 120 },
+            ],
+        });
+
+        document.getElementById('clinical-notes-search').addEventListener('input', HMS.debounce(function (e) {
+            const term = e.target.value;
+            if (notesTable) {
+                notesTable.setData(buildUrl('/api/clinical/notes/', term));
+            }
+        }, 300));
+
+        document.getElementById('clinical-diagnoses-search').addEventListener('input', HMS.debounce(function (e) {
+            const term = e.target.value;
+            diagnosesTable.setData(buildUrl('/api/clinical/diagnoses/', term));
+        }, 300));
+
+        document.getElementById('clinical-procedures-search').addEventListener('input', HMS.debounce(function (e) {
+            const term = e.target.value;
+            proceduresTable.setData(buildUrl('/api/clinical/procedures/', term));
+        }, 300));
+
+        document.getElementById('clinical-vitals-search').addEventListener('input', HMS.debounce(function (e) {
+            const term = e.target.value;
+            vitalsTable.setData(buildUrl('/api/clinical/vitals/', term));
+        }, 300));
+
+        document.getElementById('clinical-meds-search').addEventListener('input', HMS.debounce(function (e) {
+            const term = e.target.value;
+            medsTable.setData(buildUrl('/api/clinical/medication-orders/', term));
+        }, 300));
+
+        const addNoteBtn = document.getElementById('add-note-btn');
+        const notesTableEl = document.getElementById('clinical-notes-table');
+        const notesSearchInput = document.getElementById('clinical-notes-search');
+        const notesSearchWrapper = notesSearchInput
+            ? notesSearchInput.closest('.input-with-icon')
+            : null;
+        const notePanel = document.getElementById('clinical-note-panel');
+        const noteView = document.getElementById('note-view');
+        const noteAddForm = document.getElementById('note-add-form');
+        const notePanelTitle = document.getElementById('clinical-note-panel-title');
+        const noteSoapFields = document.getElementById('note-soap-fields');
+        const noteViewSoap = document.getElementById('note-view-soap');
+
+        if (addNoteBtn) {
+            addNoteBtn.style.display = hasPatientContext ? 'inline-flex' : 'none';
+        }
+        if (notesSearchWrapper) {
+            notesSearchWrapper.style.display = 'inline-flex';
+        }
+
+        function openNotePanel(mode) {
+            notePanel.style.display = 'block';
+            if (notesTableEl) {
+                notesTableEl.style.display = 'none';
+            }
+            if (mode === 'view') {
+                notePanelTitle.textContent = 'Doctor Note';
+                noteView.style.display = 'block';
+                noteAddForm.style.display = 'none';
+            } else {
+                notePanelTitle.textContent = 'Add Doctor Note';
+                noteView.style.display = 'none';
+                noteAddForm.style.display = 'block';
+            }
+        }
+
+        function closeNotePanel() {
+            notePanel.style.display = 'none';
+            noteView.style.display = 'none';
+            noteAddForm.style.display = 'none';
+            if (notesTableEl) {
+                notesTableEl.style.display = 'block';
+            }
+        }
+
+        document.getElementById('close-note-panel').addEventListener('click', closeNotePanel);
+        document.getElementById('cancel-note-btn').addEventListener('click', closeNotePanel);
+
+        document.getElementById('add-note-btn').addEventListener('click', function () {
+            const patientId = baseParams.get('patient');
+            const visitId = baseParams.get('visit');
+            if (!patientId || !visitId) {
+                HMS.showNotification('Please open Clinical with a patient and visit to add a note.', 'error');
+                return;
+            }
+
+            noteAddForm.reset();
+            document.getElementById('note-type').value = 'soap';
+            noteSoapFields.style.display = 'block';
+            openNotePanel('add');
+        });
+
+        document.getElementById('note-type').addEventListener('change', function (e) {
+            noteSoapFields.style.display = e.target.value === 'soap' ? 'block' : 'none';
+        });
+
+        noteAddForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const patientId = baseParams.get('patient');
+            const visitId = baseParams.get('visit');
+            if (!patientId || !visitId) {
+                HMS.showNotification('Please open Clinical with a patient and visit to add a note.', 'error');
+                return;
+            }
+
+            const payload = {
+                patient: patientId,
+                visit: visitId,
+                note_type: document.getElementById('note-type').value,
+                title: document.getElementById('note-title').value || '',
+                content: document.getElementById('note-content').value || '',
+                subjective: document.getElementById('note-subjective').value || '',
+                objective: document.getElementById('note-objective').value || '',
+                assessment: document.getElementById('note-assessment').value || '',
+                plan: document.getElementById('note-plan').value || ''
+            };
+
+            HMS.fetchWithCSRF('/api/clinical/notes/', {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            })
+                .then(async response => {
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        const message = errorData.detail || 'Failed to create doctor note.';
+                        throw new Error(message);
+                    }
+                    return response.json();
+                })
+                .then(() => {
+                    HMS.showNotification('Doctor note created.', 'success');
+                    closeNotePanel();
+                    if (notesTable) {
+                        notesTable.setData(buildUrl('/api/clinical/notes/'));
+                    }
+                })
+                .catch(error => {
+                    HMS.showNotification(error.message || 'Failed to create doctor note.', 'error');
+                });
+        });
+
+        window.viewNote = function (noteId) {
+            openNotePanel('view');
+            noteViewSoap.style.display = 'none';
+            HMS.fetchWithCSRF('/api/clinical/notes/' + noteId + '/')
+                .then(async response => {
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        const message = errorData.detail || 'Unable to load note.';
+                        throw new Error(message);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById('note-view-patient').textContent = data.patient_name || '-';
+                    document.getElementById('note-view-visit').textContent = data.visit_number || '-';
+                    document.getElementById('note-view-type').textContent = data.note_type || '-';
+                    document.getElementById('note-view-status').textContent = data.status || '-';
+                    document.getElementById('note-view-author').textContent = data.author_name || '-';
+                    document.getElementById('note-view-date').textContent = data.note_datetime
+                        ? HMS.formatDateTime(data.note_datetime)
+                        : '-';
+                    document.getElementById('note-view-title').textContent = data.title || '-';
+                    document.getElementById('note-view-content').textContent = data.content || '';
+
+                    const hasSoap = (data.subjective || data.objective || data.assessment || data.plan);
+                    if (hasSoap) {
+                        noteViewSoap.style.display = 'block';
+                        document.getElementById('note-view-subjective').textContent = data.subjective || '-';
+                        document.getElementById('note-view-objective').textContent = data.objective || '-';
+                        document.getElementById('note-view-assessment').textContent = data.assessment || '-';
+                        document.getElementById('note-view-plan').textContent = data.plan || '-';
+                    }
+                })
+                .catch(error => {
+                    HMS.showNotification(error.message || 'Unable to load note.', 'error');
+                });
+        };
+    });
+</script>
+{% endblock %}

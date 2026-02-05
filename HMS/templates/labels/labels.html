@@ -1,0 +1,1359 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .labels-container {
+        display: flex;
+        gap: 0;
+        height: calc(100vh - 180px);
+        min-height: 500px;
+    }
+
+    .labels-panel {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .labels-panel-header {
+        padding: 0.75rem 1rem;
+        background: var(--color-surface-alt);
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 45px;
+    }
+
+    .labels-panel-title {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .labels-panel-body {
+        flex: 1;
+        overflow: auto;
+        padding: 0;
+    }
+
+    .labels-list-panel {
+        flex: 0 0 280px;
+        min-width: 240px;
+        max-width: 400px;
+    }
+
+    .labels-detail-panel {
+        flex: 0 0 380px;
+        min-width: 320px;
+        max-width: 500px;
+    }
+
+    .labels-preview-panel {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .resize-handle {
+        width: 6px;
+        background: transparent;
+        cursor: col-resize;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+
+    .resize-handle:hover {
+        background: var(--color-primary-light);
+    }
+
+    .resize-handle::after {
+        content: '';
+        width: 2px;
+        height: 32px;
+        background: var(--color-border);
+        border-radius: 2px;
+        transition: background 0.2s;
+    }
+
+    .resize-handle:hover::after {
+        background: var(--color-primary);
+    }
+
+    .template-list-item {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--color-border-light);
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .template-list-item:hover {
+        background: var(--color-surface-alt);
+    }
+
+    .template-list-item.selected {
+        background: var(--color-primary-light);
+        border-left: 3px solid var(--color-primary);
+    }
+
+    .template-list-item-name {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--color-text);
+        margin-bottom: 2px;
+    }
+
+    .template-list-item-meta {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .template-list-item-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    .status-dot.active {
+        background: var(--color-success);
+    }
+
+    .status-dot.inactive {
+        background: var(--color-text-muted);
+    }
+
+    .detail-form-section {
+        padding: 1rem;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .detail-form-section:last-child {
+        border-bottom: none;
+    }
+
+    .detail-form-section-title {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.75rem;
+    }
+
+    .detail-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .detail-form-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detail-form-grid.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .detail-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .detail-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .detail-form-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+    }
+
+    .detail-form-input {
+        padding: 0.4rem 0.6rem;
+        font-size: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface);
+    }
+
+    .detail-form-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 2px var(--color-primary-light);
+    }
+
+    .elements-list {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface);
+    }
+
+    .element-item {
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--color-border-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .element-item:last-child {
+        border-bottom: none;
+    }
+
+    .element-item:hover {
+        background: var(--color-surface-alt);
+    }
+
+    .element-item.selected {
+        background: var(--color-primary-light);
+    }
+
+    .element-item-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .element-item-type {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 2px 6px;
+        border-radius: 3px;
+        background: var(--color-surface-alt);
+        color: var(--color-text-secondary);
+    }
+
+    .element-item-type.text {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .element-item-type.barcode {
+        background: #f3e5f5;
+        color: #7b1fa2;
+    }
+
+    .element-item-type.qrcode {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .element-item-type.date {
+        background: #fff3e0;
+        color: #ef6c00;
+    }
+
+    .element-item-type.line {
+        background: #fce4ec;
+        color: #c2185b;
+    }
+
+    .element-item-value {
+        font-size: 12px;
+        color: var(--color-text);
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .element-item-actions {
+        display: flex;
+        gap: 4px;
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
+
+    .element-item:hover .element-item-actions {
+        opacity: 1;
+    }
+
+    .element-action-btn {
+        padding: 4px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: var(--color-text-muted);
+        border-radius: 3px;
+        transition: all 0.15s;
+    }
+
+    .element-action-btn:hover {
+        background: var(--color-surface-alt);
+        color: var(--color-text);
+    }
+
+    .element-action-btn.delete:hover {
+        background: var(--color-danger-light);
+        color: var(--color-danger);
+    }
+
+    .add-element-btn {
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        border: 1px dashed var(--color-border);
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--color-text-muted);
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.15s;
+    }
+
+    .add-element-btn:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        background: var(--color-primary-light);
+    }
+
+    .preview-canvas {
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        position: relative;
+        padding: 2rem;
+    }
+
+    .preview-label {
+        background: white;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .preview-element {
+        position: absolute;
+        font-family: 'Courier New', monospace;
+        cursor: move;
+        user-select: none;
+    }
+
+    .preview-element.selected {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 1px;
+    }
+
+    .preview-element:hover:not(.selected) {
+        outline: 1px dashed var(--color-primary);
+    }
+
+    .preview-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .zoom-btn {
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.15s;
+    }
+
+    .zoom-btn:hover {
+        background: var(--color-surface-alt);
+    }
+
+    .zoom-level {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        min-width: 40px;
+        text-align: center;
+    }
+
+    .form-actions-bar {
+        padding: 0.75rem 1rem;
+        background: var(--color-surface-alt);
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+    }
+
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--color-text-muted);
+        font-size: 12px;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .empty-state svg {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                <path d="M8 7v10" />
+                <path d="M12 7v10" />
+                <path d="M17 7v10" />
+            </svg>
+            Labels
+        </h1>
+        <div>
+            <button class="btn btn-primary btn-sm" id="add-template-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Add New Template
+            </button>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="labels-container" id="labels-container">
+            <!-- Left Panel: Template List -->
+            <div class="labels-panel labels-list-panel" id="list-panel">
+                <div class="labels-panel-header" style="padding: 0.4rem 0.75rem; gap: 0.5rem;">
+                    <span class="labels-panel-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                        </svg>
+                        Templates
+                    </span>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div id="templates-columns"></div>
+                        <div class="input-with-icon" style="margin: 0;">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.34-4.34" />
+                                </svg>
+                            </span>
+                            <input type="text" id="template-search" class="form-input form-input-sm table-search-input"
+                                placeholder="Search...">
+                        </div>
+                    </div>
+                </div>
+                <div class="labels-panel-body" style="padding: 0;">
+                    <div id="templates-table"></div>
+                </div>
+            </div>
+
+            <div class="resize-handle" id="resize-handle-left"></div>
+
+            <!-- Middle Panel: Template Details -->
+            <div class="labels-panel labels-detail-panel" id="detail-panel">
+                <div class="labels-panel-header">
+                    <span class="labels-panel-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path
+                                d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+                        </svg>
+                        Template Details
+                    </span>
+                </div>
+                <div class="labels-panel-body" id="detail-body">
+                    <div class="empty-state" id="no-template-selected">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                        </svg>
+                        <p>Select a template from the list<br>or create a new one</p>
+                    </div>
+                    <form id="template-form" style="display: none;">
+                        <!-- Template Settings -->
+                        <div class="detail-form-section">
+                            <div class="detail-form-section-title">Template Settings</div>
+                            <div class="detail-form-grid">
+                                <div class="detail-form-group full-width">
+                                    <label class="detail-form-label">Name</label>
+                                    <input type="text" id="tpl-name" class="detail-form-input" required
+                                        placeholder="Template name">
+                                </div>
+                                <div class="detail-form-group full-width">
+                                    <label class="detail-form-label">Description</label>
+                                    <input type="text" id="tpl-description" class="detail-form-input"
+                                        placeholder="Short description">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Label Dimensions -->
+                        <div class="detail-form-section">
+                            <div class="detail-form-section-title">Label Dimensions</div>
+                            <div class="detail-form-grid cols-4">
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Width (mm)</label>
+                                    <input type="number" id="tpl-width" class="detail-form-input" step="0.1" value="25">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Height (mm)</label>
+                                    <input type="number" id="tpl-height" class="detail-form-input" step="0.1"
+                                        value="69">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Orientation</label>
+                                    <select id="tpl-orientation" class="detail-form-input">
+                                        <option value="portrait">Portrait</option>
+                                        <option value="landscape">Landscape</option>
+                                    </select>
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Labels/Row</label>
+                                    <input type="number" id="tpl-labels-per-row" class="detail-form-input" value="1"
+                                        min="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Printer Settings -->
+                        <div class="detail-form-section">
+                            <div class="detail-form-section-title">Printer Settings</div>
+                            <div class="detail-form-grid cols-4">
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Density</label>
+                                    <input type="number" id="tpl-density" class="detail-form-input" value="10">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Speed</label>
+                                    <input type="number" id="tpl-speed" class="detail-form-input" value="1">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Direction</label>
+                                    <input type="number" id="tpl-direction" class="detail-form-input" value="0">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Codepage</label>
+                                    <input type="text" id="tpl-codepage" class="detail-form-input" value="UTF-8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Label Elements -->
+                        <div class="detail-form-section">
+                            <div class="detail-form-section-title">Label Elements</div>
+                            <div class="elements-list" id="elements-list"></div>
+                            <button type="button" class="add-element-btn" id="add-element-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14" />
+                                    <path d="M12 5v14" />
+                                </svg>
+                                Add Element
+                            </button>
+                        </div>
+
+                        <!-- Element Editor (shown when element selected) -->
+                        <div class="detail-form-section" id="element-editor" style="display: none;">
+                            <div class="detail-form-section-title">Element Properties</div>
+                            <div class="detail-form-grid">
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Type</label>
+                                    <select id="el-type" class="detail-form-input">
+                                        <option value="text">Text</option>
+                                        <option value="barcode">Barcode</option>
+                                        <option value="qrcode">QR Code</option>
+                                        <option value="date">Date</option>
+                                        <option value="line">Line</option>
+                                    </select>
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Value / Binding</label>
+                                    <input type="text" id="el-value" class="detail-form-input"
+                                        placeholder="Text or field name">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">X (mm)</label>
+                                    <input type="number" id="el-x" class="detail-form-input" step="0.1" value="0">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Y (mm)</label>
+                                    <input type="number" id="el-y" class="detail-form-input" step="0.1" value="0">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Width (mm)</label>
+                                    <input type="number" id="el-width" class="detail-form-input" step="0.1" value="20">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Height (mm)</label>
+                                    <input type="number" id="el-height" class="detail-form-input" step="0.1" value="5">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Font Size</label>
+                                    <input type="number" id="el-fontsize" class="detail-form-input" step="0.1"
+                                        value="3">
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Rotation</label>
+                                    <select id="el-rotation" class="detail-form-input">
+                                        <option value="0">0°</option>
+                                        <option value="90">90°</option>
+                                        <option value="180">180°</option>
+                                        <option value="270">270°</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audit Information -->
+                        <div class="detail-form-section" id="audit-section" style="display: none;">
+                            <div class="detail-form-section-title">Audit Information</div>
+                            <div class="detail-form-grid cols-4">
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Created At</label>
+                                    <input type="text" id="tpl-created-at" class="detail-form-input" readonly>
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Created By</label>
+                                    <input type="text" id="tpl-created-by" class="detail-form-input" readonly>
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Updated At</label>
+                                    <input type="text" id="tpl-updated-at" class="detail-form-input" readonly>
+                                </div>
+                                <div class="detail-form-group">
+                                    <label class="detail-form-label">Modified By</label>
+                                    <input type="text" id="tpl-modified-by" class="detail-form-input" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="form-actions-bar" id="form-actions" style="display: none;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="cancel-btn">Cancel</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="duplicate-btn">Duplicate</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="delete-btn">Delete</button>
+                    <button type="submit" form="template-form" class="btn btn-primary btn-sm">Save Template</button>
+                </div>
+            </div>
+
+            <div class="resize-handle" id="resize-handle-right"></div>
+
+            <!-- Right Panel: Preview -->
+            <div class="labels-panel labels-preview-panel" id="preview-panel">
+                <div class="labels-panel-header">
+                    <span class="labels-panel-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        Preview
+                    </span>
+                    <div class="preview-controls">
+                        <button type="button" class="zoom-btn" id="zoom-out-btn">−</button>
+                        <span class="zoom-level" id="zoom-level">100%</span>
+                        <button type="button" class="zoom-btn" id="zoom-in-btn">+</button>
+                        <button type="button" class="zoom-btn" id="zoom-reset-btn">Reset</button>
+                    </div>
+                </div>
+                <div class="labels-panel-body">
+                    <div class="preview-canvas" id="preview-canvas">
+                        <div class="empty-state" id="no-preview">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <p>Select a template to preview</p>
+                        </div>
+                        <div class="preview-label" id="preview-label" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // =============================================================================
+        // STATE
+        // =============================================================================
+        let templates = [];
+        let selectedTemplateId = null;
+        let selectedElementId = null;
+        let isCreatingNew = false;
+        let currentElements = [];
+        let zoom = 100;
+
+        // =============================================================================
+        // DOM ELEMENTS
+        // =============================================================================
+        const templateSearch = document.getElementById('template-search');
+        const templateForm = document.getElementById('template-form');
+        const formActions = document.getElementById('form-actions');
+        const noTemplateSelected = document.getElementById('no-template-selected');
+        const elementsList = document.getElementById('elements-list');
+        const elementEditor = document.getElementById('element-editor');
+        const previewLabel = document.getElementById('preview-label');
+        const noPreview = document.getElementById('no-preview');
+        const zoomLevelEl = document.getElementById('zoom-level');
+
+        let templatesTable = null;
+
+        // =============================================================================
+        // INITIALIZATION
+        // =============================================================================
+        function init() {
+            initTemplatesTable();
+            setupEventListeners();
+            setupResizeHandles();
+            restoreLastSelectedTemplate();
+        }
+
+        function initTemplatesTable() {
+            // Create Tabulator table for templates - fully database-driven
+            templatesTable = HMS.createTable('#templates-table', {
+                ajaxURL: '/api/labels/labels/',
+                layout: "fitDataStretch",
+                height: "100%",
+                paginationSize: 10,
+                selectable: 1,
+                columns: [
+                    { title: "Name", field: "name", minWidth: 140 },
+                    {
+                        title: "Status",
+                        field: "status",
+                        width: 70,
+                        formatter: function (cell) {
+                            const row = cell.getRow().getData();
+                            const data = row.template_data || {};
+                            const isActive = data.isActive !== false;
+                            return `<span style="font-size:11px;">${isActive ? 'Active' : 'Inactive'}</span>`;
+                        },
+                        headerSort: false
+                    },
+                    {
+                        title: "Actions",
+                        field: "actions",
+                        width: 70,
+                        hozAlign: "center",
+                        headerSort: false,
+                        formatter: function (cell) {
+                            const id = cell.getRow().getData().id;
+                            return `
+                            <div style="display: flex; gap: 4px; justify-content: center;">
+                                <button class="btn btn-sm btn-secondary" data-action="copy" data-id="${id}" title="Copy">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" data-action="delete" data-id="${id}" title="Delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        `;
+                        }
+                    }
+                ]
+            });
+
+            // Row click handler
+            templatesTable.on("rowClick", function (e, row) {
+                // Ignore clicks on action buttons
+                if (e.target.closest('button[data-action]')) return;
+
+                templatesTable.deselectRow();
+                row.select();
+                selectTemplate(row.getData().id);
+            });
+
+            // Action button clicks
+            document.getElementById('templates-table').addEventListener('click', function (e) {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+
+                const action = btn.dataset.action;
+                const id = btn.dataset.id;
+
+                if (action === 'copy') {
+                    duplicateTemplateById(id);
+                }
+                if (action === 'delete') {
+                    if (!confirm('Delete this template?')) return;
+                    deleteTemplateById(id);
+                }
+            });
+
+            // Create column toggle
+            HMS.createColumnToggle('#templates-columns', templatesTable);
+
+            // Store templates when data is loaded
+            templatesTable.on("dataLoaded", function (data) {
+                templates = data || [];
+            });
+        }
+
+        function duplicateTemplateById(id) {
+            // Use API to duplicate
+            HMS.fetchWithCSRF(`/api/labels/labels/${id}/duplicate/`, { method: 'POST' })
+                .then(r => r.json())
+                .then(newTemplate => {
+                    HMS.showNotification('Template duplicated', 'success');
+                    templatesTable.setData(); // Refresh from API
+                    selectTemplate(newTemplate.id);
+                })
+                .catch(() => HMS.showNotification('Failed to duplicate template', 'error'));
+        }
+
+        function deleteTemplateById(id) {
+            HMS.fetchWithCSRF(`/api/labels/labels/${id}/`, { method: 'DELETE' })
+                .then(() => {
+                    if (String(selectedTemplateId) === String(id)) {
+                        hideTemplateForm();
+                    }
+                    templatesTable.setData(); // Refresh from API
+                    HMS.showNotification('Template deleted', 'success');
+                })
+                .catch(() => HMS.showNotification('Failed to delete template', 'error'));
+        }
+
+        // =============================================================================
+        // TEMPLATE SELECTION
+        // =============================================================================
+        function selectTemplate(templateId) {
+            selectedTemplateId = templateId;
+            isCreatingNew = false;
+            
+            // Save to localStorage for persistence
+            localStorage.setItem('labels_last_selected_template', templateId);
+            
+            // Find the template data
+            const template = templates.find(t => t.id === templateId);
+            if (!template) {
+                console.error('Template not found:', templateId);
+                return;
+            }
+            
+            // Load elements from template data
+            currentElements = template.template_data?.elements || [];
+            
+            // Show the template form with data
+            showTemplateForm(template);
+            updatePreview();
+        }
+
+        function restoreLastSelectedTemplate() {
+            // Optional: restore last selected template from localStorage
+            const lastSelected = localStorage.getItem('labels_last_selected_template');
+            if (lastSelected) {
+                // Try to select it after templates are loaded
+                setTimeout(() => {
+                    const template = templates.find(t => t.id === lastSelected);
+                    if (template) {
+                        selectTemplate(lastSelected);
+                        if (templatesTable) {
+                            templatesTable.selectRow(lastSelected);
+                        }
+                    }
+                }, 500);
+            }
+        }
+
+        // =============================================================================
+        // TEMPLATE FORM
+        // =============================================================================
+        function showTemplateForm(template) {
+            noTemplateSelected.style.display = 'none';
+            templateForm.style.display = 'block';
+            formActions.style.display = 'flex';
+
+            const data = template?.template_data || {};
+
+            document.getElementById('tpl-name').value = template?.name || '';
+            document.getElementById('tpl-description').value = template?.description || '';
+            document.getElementById('tpl-width').value = data.width || 25;
+            document.getElementById('tpl-height').value = data.height || 69;
+            document.getElementById('tpl-orientation').value = data.orientation || 'portrait';
+            document.getElementById('tpl-labels-per-row').value = data.labelsPerRow || 1;
+            document.getElementById('tpl-density').value = data.density || 10;
+            document.getElementById('tpl-speed').value = data.speed || 1;
+            document.getElementById('tpl-direction').value = data.direction || 0;
+            document.getElementById('tpl-codepage').value = data.codepage || 'UTF-8';
+
+            // Audit fields
+            const auditSection = document.getElementById('audit-section');
+            if (template?.created_at || template?.updated_at) {
+                auditSection.style.display = 'block';
+                document.getElementById('tpl-created-at').value = template?.created_at ? HMS.formatDateTime(template.created_at) : '';
+                document.getElementById('tpl-created-by').value = template?.created_by_name || '';
+                document.getElementById('tpl-updated-at').value = template?.updated_at ? HMS.formatDateTime(template.updated_at) : '';
+                document.getElementById('tpl-modified-by').value = template?.modified_by_name || '';
+            } else {
+                auditSection.style.display = 'none';
+            }
+
+            renderElementsList();
+            hideElementEditor();
+        }
+
+        function hideTemplateForm() {
+            noTemplateSelected.style.display = 'flex';
+            templateForm.style.display = 'none';
+            formActions.style.display = 'none';
+            selectedTemplateId = null;
+            selectedElementId = null;
+            currentElements = [];
+            if (templatesTable) templatesTable.deselectRow();
+            hidePreview();
+        }
+
+        function createNewTemplate() {
+            isCreatingNew = true;
+            selectedTemplateId = null;
+            selectedElementId = null;
+            currentElements = [];
+            if (templatesTable) templatesTable.deselectRow();
+
+            showTemplateForm({
+                name: 'New Template',
+                description: '',
+                template_data: {
+                    width: 25,
+                    height: 69,
+                    orientation: 'portrait',
+                    labelsPerRow: 1,
+                    density: 10,
+                    speed: 1,
+                    direction: 0,
+                    codepage: 'UTF-8',
+                    elements: []
+                }
+            });
+
+            updatePreview();
+        }
+
+        // =============================================================================
+        // ELEMENTS LIST
+        // =============================================================================
+        function renderElementsList() {
+            if (currentElements.length === 0) {
+                elementsList.innerHTML = `
+                <div style="padding: 1rem; text-align: center; color: var(--color-text-muted); font-size: 11px;">
+                    No elements yet. Click "Add Element" to start.
+                </div>
+            `;
+                return;
+            }
+
+            elementsList.innerHTML = currentElements.map((el, idx) => `
+            <div class="element-item ${el.id === selectedElementId ? 'selected' : ''}" data-id="${el.id}" data-index="${idx}">
+                <div class="element-item-info">
+                    <span class="element-item-type ${el.type}">${el.type}</span>
+                    <span class="element-item-value">${escapeHtml(el.value || el.type)}</span>
+                </div>
+                <div class="element-item-actions">
+                    <button type="button" class="element-action-btn delete" data-action="delete" title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+            // Add click handlers
+            elementsList.querySelectorAll('.element-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('[data-action="delete"]')) {
+                        deleteElement(item.dataset.id);
+                    } else {
+                        selectElement(item.dataset.id);
+                    }
+                });
+            });
+        }
+
+        function addElement() {
+            const newElement = {
+                id: 'e' + Date.now(),
+                type: 'text',
+                value: 'New Text',
+                x: 2,
+                y: 2 + (currentElements.length * 5),
+                width: 20,
+                height: 5,
+                fontSize: 3,
+                rotation: 0
+            };
+
+            currentElements.push(newElement);
+            renderElementsList();
+            selectElement(newElement.id);
+            updatePreview();
+        }
+
+        function deleteElement(id) {
+            currentElements = currentElements.filter(e => e.id !== id);
+            if (selectedElementId === id) {
+                selectedElementId = null;
+                hideElementEditor();
+            }
+            renderElementsList();
+            updatePreview();
+        }
+
+        function selectElement(id) {
+            selectedElementId = id;
+            renderElementsList();
+            showElementEditor();
+            updatePreview();
+        }
+
+        // =============================================================================
+        // ELEMENT EDITOR
+        // =============================================================================
+        function showElementEditor() {
+            const el = currentElements.find(e => e.id === selectedElementId);
+            if (!el) {
+                hideElementEditor();
+                return;
+            }
+
+            elementEditor.style.display = 'block';
+
+            document.getElementById('el-type').value = el.type || 'text';
+            document.getElementById('el-value').value = el.value || '';
+            document.getElementById('el-x').value = el.x || 0;
+            document.getElementById('el-y').value = el.y || 0;
+            document.getElementById('el-width').value = el.width || 20;
+            document.getElementById('el-height').value = el.height || 5;
+            document.getElementById('el-fontsize').value = el.fontSize || 3;
+            document.getElementById('el-rotation').value = el.rotation || 0;
+        }
+
+        function hideElementEditor() {
+            elementEditor.style.display = 'none';
+        }
+
+        function updateElementFromEditor() {
+            const el = currentElements.find(e => e.id === selectedElementId);
+            if (!el) return;
+
+            el.type = document.getElementById('el-type').value;
+            el.value = document.getElementById('el-value').value;
+            el.x = parseFloat(document.getElementById('el-x').value) || 0;
+            el.y = parseFloat(document.getElementById('el-y').value) || 0;
+            el.width = parseFloat(document.getElementById('el-width').value) || 20;
+            el.height = parseFloat(document.getElementById('el-height').value) || 5;
+            el.fontSize = parseFloat(document.getElementById('el-fontsize').value) || 3;
+            el.rotation = parseInt(document.getElementById('el-rotation').value) || 0;
+
+            renderElementsList();
+            updatePreview();
+        }
+
+        // =============================================================================
+        // PREVIEW
+        // =============================================================================
+        const DISPLAY_SCALE = 4; // 1mm = 4px
+
+        function updatePreview() {
+            const width = parseFloat(document.getElementById('tpl-width').value) || 25;
+            const height = parseFloat(document.getElementById('tpl-height').value) || 69;
+
+            noPreview.style.display = 'none';
+            previewLabel.style.display = 'block';
+
+            const scaledWidth = width * DISPLAY_SCALE * (zoom / 100);
+            const scaledHeight = height * DISPLAY_SCALE * (zoom / 100);
+
+            previewLabel.style.width = scaledWidth + 'px';
+            previewLabel.style.height = scaledHeight + 'px';
+
+            previewLabel.innerHTML = currentElements.map(el => {
+                const x = el.x * DISPLAY_SCALE * (zoom / 100);
+                const y = el.y * DISPLAY_SCALE * (zoom / 100);
+                const w = el.width * DISPLAY_SCALE * (zoom / 100);
+                const h = el.height * DISPLAY_SCALE * (zoom / 100);
+                const fontSize = (el.fontSize || 3) * DISPLAY_SCALE * (zoom / 100) * 0.35;
+                const isSelected = el.id === selectedElementId;
+
+                let content = '';
+                switch (el.type) {
+                    case 'barcode':
+                        content = `<div style="background: repeating-linear-gradient(90deg, #000 0px, #000 2px, #fff 2px, #fff 4px); height: 70%; margin: 5%;"></div>
+                               <div style="font-size: ${fontSize * 0.8}px; text-align: center;">${escapeHtml(el.value || 'BARCODE')}</div>`;
+                        break;
+                    case 'qrcode':
+                        content = `<div style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect fill=\"%23000\" x=\"0\" y=\"0\" width=\"30\" height=\"30\"/><rect fill=\"%23000\" x=\"70\" y=\"0\" width=\"30\" height=\"30\"/><rect fill=\"%23000\" x=\"0\" y=\"70\" width=\"30\" height=\"30\"/><rect fill=\"%23000\" x=\"40\" y=\"40\" width=\"20\" height=\"20\"/></svg>') center/contain no-repeat; width: 100%; height: 100%;"></div>`;
+                        break;
+                    case 'date':
+                        content = new Date().toLocaleDateString();
+                        break;
+                    case 'line':
+                        content = `<div style="border-top: 1px solid #000; margin-top: ${h / 2}px;"></div>`;
+                        break;
+                    default:
+                        content = escapeHtml(el.value || 'Text');
+                }
+
+                return `
+                <div class="preview-element ${isSelected ? 'selected' : ''}" 
+                     data-id="${el.id}"
+                     style="left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; 
+                            font-size: ${fontSize}px; transform: rotate(${el.rotation || 0}deg);
+                            overflow: hidden; display: flex; align-items: ${el.type === 'barcode' ? 'stretch' : 'center'}; 
+                            flex-direction: column; justify-content: center;">
+                    ${content}
+                </div>
+            `;
+            }).join('');
+
+            // Add click handlers to preview elements
+            previewLabel.querySelectorAll('.preview-element').forEach(el => {
+                el.addEventListener('click', () => selectElement(el.dataset.id));
+            });
+        }
+
+        function hidePreview() {
+            noPreview.style.display = 'flex';
+            previewLabel.style.display = 'none';
+        }
+
+        // =============================================================================
+        // SAVE / DELETE
+        // =============================================================================
+        function saveTemplate() {
+            const payload = {
+                name: document.getElementById('tpl-name').value.trim(),
+                description: document.getElementById('tpl-description').value.trim(),
+                template_data: {
+                    width: parseFloat(document.getElementById('tpl-width').value) || 25,
+                    height: parseFloat(document.getElementById('tpl-height').value) || 69,
+                    orientation: document.getElementById('tpl-orientation').value,
+                    labelsPerRow: parseInt(document.getElementById('tpl-labels-per-row').value) || 1,
+                    density: parseInt(document.getElementById('tpl-density').value) || 10,
+                    speed: parseInt(document.getElementById('tpl-speed').value) || 1,
+                    direction: parseInt(document.getElementById('tpl-direction').value) || 0,
+                    codepage: document.getElementById('tpl-codepage').value,
+                    isActive: true,
+                    elements: currentElements
+                }
+            };
+
+            if (!payload.name) {
+                HMS.showNotification('Template name is required', 'error');
+                return;
+            }
+
+            const url = isCreatingNew ? '/api/labels/labels/' : `/api/labels/labels/${selectedTemplateId}/`;
+            const method = isCreatingNew ? 'POST' : 'PATCH';
+
+            HMS.fetchWithCSRF(url, { method, body: JSON.stringify(payload) })
+                .then(r => r.json())
+                .then(saved => {
+                    HMS.showNotification('Template saved successfully', 'success');
+                    selectedTemplateId = saved.id;
+                    isCreatingNew = false;
+                    templatesTable.setData(); // Refresh from API
+                })
+                .catch(() => HMS.showNotification('Failed to save template', 'error'));
+        }
+
+        function duplicateTemplate() {
+            if (!selectedTemplateId) return;
+            duplicateTemplateById(selectedTemplateId);
+        }
+
+        function deleteTemplate() {
+            if (!selectedTemplateId) return;
+            if (!confirm('Delete this template?')) return;
+            deleteTemplateById(selectedTemplateId);
+        }
+
+        // =============================================================================
+        // EVENT LISTENERS
+        // =============================================================================
+        function setupEventListeners() {
+            // Search - filter the Tabulator table
+            templateSearch.addEventListener('input', HMS.debounce(e => {
+                const searchVal = e.target.value.toLowerCase();
+                if (templatesTable) {
+                    if (searchVal) {
+                        templatesTable.setFilter([
+                            { field: "name", type: "like", value: searchVal }
+                        ]);
+                    } else {
+                        templatesTable.clearFilter();
+                    }
+                }
+            }, 200));
+
+            // Add template
+            document.getElementById('add-template-btn').addEventListener('click', createNewTemplate);
+
+            // Form submit
+            templateForm.addEventListener('submit', e => {
+                e.preventDefault();
+                saveTemplate();
+            });
+
+            // Form buttons
+            document.getElementById('cancel-btn').addEventListener('click', hideTemplateForm);
+            document.getElementById('duplicate-btn').addEventListener('click', duplicateTemplate);
+            document.getElementById('delete-btn').addEventListener('click', deleteTemplate);
+
+            // Add element
+            document.getElementById('add-element-btn').addEventListener('click', addElement);
+
+            // Element editor inputs
+            ['el-type', 'el-value', 'el-x', 'el-y', 'el-width', 'el-height', 'el-fontsize', 'el-rotation'].forEach(id => {
+                document.getElementById(id).addEventListener('input', HMS.debounce(updateElementFromEditor, 150));
+                document.getElementById(id).addEventListener('change', updateElementFromEditor);
+            });
+
+            // Preview dimension inputs
+            ['tpl-width', 'tpl-height'].forEach(id => {
+                document.getElementById(id).addEventListener('input', HMS.debounce(updatePreview, 150));
+            });
+
+            // Zoom controls
+            document.getElementById('zoom-in-btn').addEventListener('click', () => {
+                zoom = Math.min(200, zoom + 25);
+                zoomLevelEl.textContent = zoom + '%';
+                updatePreview();
+            });
+
+            document.getElementById('zoom-out-btn').addEventListener('click', () => {
+                zoom = Math.max(50, zoom - 25);
+                zoomLevelEl.textContent = zoom + '%';
+                updatePreview();
+            });
+
+            document.getElementById('zoom-reset-btn').addEventListener('click', () => {
+                zoom = 100;
+                zoomLevelEl.textContent = '100%';
+                updatePreview();
+            });
+        }
+
+        // =============================================================================
+        // RESIZE HANDLES
+        // =============================================================================
+        function setupResizeHandles() {
+            const listPanel = document.getElementById('list-panel');
+            const detailPanel = document.getElementById('detail-panel');
+            const leftHandle = document.getElementById('resize-handle-left');
+            const rightHandle = document.getElementById('resize-handle-right');
+
+            let isResizing = false;
+            let currentHandle = null;
+            let startX = 0;
+            let startWidth = 0;
+
+            function startResize(e, handle, panel) {
+                isResizing = true;
+                currentHandle = { handle, panel };
+                startX = e.clientX;
+                startWidth = panel.getBoundingClientRect().width;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+            }
+
+            function doResize(e) {
+                if (!isResizing) return;
+                const delta = e.clientX - startX;
+                const newWidth = Math.max(240, Math.min(500, startWidth + delta));
+                currentHandle.panel.style.flex = `0 0 ${newWidth}px`;
+            }
+
+            function stopResize() {
+                isResizing = false;
+                currentHandle = null;
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            }
+
+            leftHandle.addEventListener('mousedown', e => startResize(e, leftHandle, listPanel));
+            rightHandle.addEventListener('mousedown', e => startResize(e, rightHandle, detailPanel));
+            document.addEventListener('mousemove', doResize);
+            document.addEventListener('mouseup', stopResize);
+        }
+
+        // =============================================================================
+        // UTILITIES
+        // =============================================================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // Initialize
+        init();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Manage Queue</h1>
+        <p class="page-subtitle">Manage daily tokens by department.</p>
+    </div>
+    <div class="page-actions">
+        <select id="queue-department" class="form-select" style="min-width: 200px;">
+            <option value="">All Departments</option>
+            <!-- Populated dynamically -->
+        </select>
+        <button class="btn btn-secondary" id="queue-columns-btn">
+            Columns
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="queue-table"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', async function () {
+        // Populate departments
+        HMS.LookupData.populateSelect(
+            document.getElementById('queue-department'),
+            'departments',
+            { blankLabel: 'All Departments' }
+        );
+
+        const table = HMS.createTable('#queue-table', {
+            ajaxURL: '{{ api_endpoint }}',
+            layout: "fitDataStretch",
+            columns: [
+                { title: "Token #", field: "token_number", width: 140 },
+                { title: "Patient", field: "patient_name", minWidth: 180 },
+                { title: "MRN", field: "patient_mrn", width: 120 },
+                { title: "Department", field: "department_name", minWidth: 160 },
+                { title: "Priority", field: "priority", width: 110, formatter: HMS.priorityFormatter },
+                { title: "Status", field: "status", width: 120, formatter: HMS.statusFormatter },
+                { title: "Counter", field: "counter_number", width: 110 },
+                { title: "Room", field: "room_number", width: 110 },
+                { title: "Issued At", field: "issued_at", formatter: function (cell) { return HMS.formatDateTime(cell.getValue()); }, width: 170 },
+                { title: "Created At", field: "created_at", formatter: function (cell) { return HMS.formatDateTime(cell.getValue()); }, width: 170 },
+                { title: "Updated At", field: "updated_at", formatter: function (cell) { return HMS.formatDateTime(cell.getValue()); }, width: 170 },
+            ]
+        });
+
+        HMS.createColumnToggle('#queue-table', table, '#queue-columns-btn');
+
+        document.getElementById('queue-department').addEventListener('change', function (e) {
+            const department = e.target.value;
+            const url = department ? `{{ api_endpoint }}?department=${department}` : '{{ api_endpoint }}';
+            table.setData(url);
+        });
+    });
+</script>
+{% endblock %}

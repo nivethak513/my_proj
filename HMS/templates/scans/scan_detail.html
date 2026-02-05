@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Scan Details</h1>
+        <p class="page-subtitle">{{ order.order_number }} • {{ order.procedure_name }}</p>
+    </div>
+    <div class="page-actions">
+        <a href="{% url 'scan_list' %}" class="btn btn-secondary btn-sm">Back to Scans</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-label">Patient</div>
+                <div class="detail-value">{{ order.patient.full_name }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">MRN</div>
+                <div class="detail-value">{{ order.patient.mrn }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Modality</div>
+                <div class="detail-value">{{ order.modality.name }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Status</div>
+                <div class="detail-value">{{ order.get_status_display }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Priority</div>
+                <div class="detail-value">{{ order.get_priority_display }}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Scheduled</div>
+                <div class="detail-value">{{ order.scheduled_date|date:"Y-m-d H:i" }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

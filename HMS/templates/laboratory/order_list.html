@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+                <path d="M6.453 15h11.094" />
+                <path d="M8.5 2h7" />
+            </svg>
+            Laboratory Orders
+        </h1>
+        <button class="btn btn-primary btn-sm" onclick="showNewOrderModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+            </svg>
+            New Lab Order
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="input-with-icon">
+                    <span class="input-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m21 21-4.34-4.34" />
+                            <circle cx="11" cy="11" r="8" />
+                        </svg>
+                    </span>
+                    <input type="text" id="lab-search" class="form-input form-input-sm table-search-input"
+                        placeholder="Search by order #, patient, or test type...">
+                    <span class="input-clear" onclick="HMS.clearSearch('lab-search')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </span>
+                </div>
+                <select id="status-filter" class="form-select form-select-sm" style="width: 150px;">
+                    <option value="">All Statuses</option>
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-secondary btn-sm" id="refresh-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                        <path d="M21 3v5h-5" />
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                        <path d="M3 21v-5h5" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="padding: 0;">
+            <div id="lab-orders-table"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async function () {
+        // Populate status filter
+        HMS.LookupData.populateSelect(
+            document.getElementById('status-filter'),
+            'lab_statuses',
+            { blankLabel: 'All Statuses' }
+        );
+
+        // Initialize Tabulator table - fully database-driven
+        var table = HMS.createTable("#lab-orders-table", {
+            ajaxURL: '/api/laboratory/orders/',
+            paginationSize: 25,
+            placeholder: "No laboratory orders found",
+            columns: [
+                { title: "Order #", field: "order_number", width: 130 },
+                { title: "Patient", field: "patient_name", minWidth: 180 },
+                { title: "Test", field: "test_name", minWidth: 150 },
+                { title: "Status", field: "status", width: 120, formatter: HMS.statusFormatter },
+                { title: "Priority", field: "priority", width: 100, formatter: HMS.priorityFormatter },
+                { title: "Date", field: "ordered_at", sorter: "datetime", width: 160 },
+                {
+                    title: "Actions",
+                    formatter: function (cell) {
+                        return '<button class="btn btn-sm btn-secondary" data-action="view">View</button>';
+                    },
+                    width: 100,
+                    hozAlign: "center",
+                    headerSort: false,
+                    cellClick: function (e, cell) {
+                        if (e.target.dataset.action === 'view') {
+                            const rowData = cell.getRow().getData();
+                            viewLabOrder(rowData);
+                        }
+                    }
+                }
+            ],
+        });
+
+        // Search functionality with debounce
+        document.getElementById('lab-search').addEventListener('input', HMS.debounce(function (e) {
+            table.setData('/api/laboratory/orders/?search=' + e.target.value);
+        }, 300));
+
+        // Status filter
+        document.getElementById('status-filter').addEventListener('change', function (e) {
+            const value = e.target.value;
+            if (value) {
+                table.setFilter("status", "=", value);
+            } else {
+                table.clearFilter();
+            }
+        });
+
+        // Refresh button
+        document.getElementById('refresh-btn').addEventListener('click', function () {
+            document.getElementById('lab-search').value = '';
+            document.getElementById('status-filter').value = '';
+            table.clearFilter();
+            table.setData(sampleData);
+        });
+    });
+
+    function viewLabOrder(data) {
+        // Show lab order details - replace with modal in production
+        alert(`Lab Order Details:\n\nOrder #: ${data.order_number}\nPatient: ${data.patient_name}\nTest Type: ${data.test_type}\nStatus: ${data.status.toUpperCase()}\nOrdered By: ${data.ordered_by}\nDate: ${data.created_at}`);
+    }
+
+    function showNewOrderModal() {
+        alert('New Lab Order modal - Coming soon!');
+    }
+</script>
+{% endblock %}

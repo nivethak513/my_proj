@@ -1,0 +1,767 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise Hospital Management System - Secure, Compliant, Efficient">
+    <title>{% block title %}{{ page_title|default:"HMS" }}{% endblock %} | HMS</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tabulator CSS (Light Theme) -->
+    <link href="{% static 'vendor/tabulator/tabulator.min.css' %}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}"
+    data-department-id="{% if user.is_authenticated and user.department_id %}{{ user.department_id }}{% endif %}"
+    data-user-id="{% if user.is_authenticated %}{{ user.id }}{% endif %}">
+    <form id="csrf-form" style="display:none;">
+        {% csrf_token %}
+    </form>
+    {% if user.is_authenticated %}
+    <!-- Top Header Navigation -->
+    <header class="top-header">
+        <div class="header-left">
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/>
+                    <line x1="4" x2="20" y1="6" y2="6"/>
+                    <line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <div class="logo">
+                <img src="/media/logo/hms_logo.png" alt="HMS Logo" class="logo-img">
+            </div>
+
+            <nav class="main-nav">
+                <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="7" height="9" x="3" y="3" rx="1" />
+                        <rect width="7" height="5" x="14" y="3" rx="1" />
+                        <rect width="7" height="9" x="14" y="12" rx="1" />
+                        <rect width="7" height="5" x="3" y="16" rx="1" />
+                    </svg>
+                    <span class="nav-label">DASHBOARD</span>
+                </a>
+                <a href="{% url 'patient_list' %}"
+                    class="nav-link {% if 'patients' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <circle cx="9" cy="7" r="4" />
+                    </svg>
+                    <span class="nav-label">PATIENTS</span>
+                </a>
+                <a href="{% url 'visit_list' %}" class="nav-link {% if 'visits' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <path d="M12 11h4" />
+                        <path d="M12 16h4" />
+                        <path d="M8 11h.01" />
+                        <path d="M8 16h.01" />
+                    </svg>
+                    <span class="nav-label">VISITS</span>
+                </a>
+                <a href="{% url 'clinical_list' %}"
+                    class="nav-link {% if 'clinical' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M11 2v2" />
+                        <path d="M5 2v2" />
+                        <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+                        <path d="M8 15a6 6 0 0 0 12 0v-3" />
+                        <circle cx="20" cy="10" r="2" />
+                    </svg>
+                    <span class="nav-label">CLINICAL</span>
+                </a>
+                <a href="{% url 'scan_tracking' %}" class="nav-link {% if 'scan' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                    </svg>
+                    <span class="nav-label">SCANS</span>
+                </a>
+                <a href="{% url 'labels_page' %}" class="nav-link {% if request.path == '/labels/' %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                        <path d="M8 7v10" />
+                        <path d="M12 7v10" />
+                        <path d="M17 7v10" />
+                    </svg>
+                    <span class="nav-label">LABELS</span>
+                </a>
+                <a href="{% url 'printers_page' %}"
+                    class="nav-link {% if request.path == '/ptinters/' %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M6 9V2h12v7" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <path d="M6 14h12v8H6z" />
+                    </svg>
+                    <span class="nav-label">PRINTERS</span>
+                </a>
+                <a href="{% url 'queue_display' %}" class="nav-link {% if 'queue' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                        <path d="M13 5v2" />
+                        <path d="M13 17v2" />
+                        <path d="M13 11v2" />
+                    </svg>
+                    <span class="nav-label">QUEUE</span>
+                </a>
+                <a href="{% url 'lab_order_list' %}"
+                    class="nav-link {% if 'laboratory' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+                        <path d="M6.453 15h11.094" />
+                        <path d="M8.5 2h7" />
+                    </svg>
+                    <span class="nav-label">LABORATORY</span>
+                </a>
+                <a href="{% url 'billing_list' %}" class="nav-link {% if 'billing' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 2v20" />
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span class="nav-label">BILLING</span>
+                </a>
+                <a href="{% url 'facility_list' %}"
+                    class="nav-link {% if 'facility' in request.path %}active{% endif %}">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                        <path d="M10 6h4" />
+                        <path d="M10 10h4" />
+                        <path d="M10 14h4" />
+                        <path d="M10 18h4" />
+                    </svg>
+                    <span class="nav-label">FACILITY</span>
+                </a>
+                {% if user.role in 'admin,super_admin' %}
+                <a href="/admin/" class="nav-link">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span class="nav-label">ADMIN</span>
+                </a>
+                {% endif %}
+            </nav>
+
+            <!-- Navigation Management -->
+            <div class="nav-management" id="navManagement">
+                <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="5" r="1"/>
+                    <circle cx="19" cy="5" r="1"/>
+                    <circle cx="5" cy="5" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                    <circle cx="5" cy="12" r="1"/>
+                    <circle cx="12" cy="19" r="1"/>
+                    <circle cx="19" cy="19" r="1"/>
+                    <circle cx="5" cy="19" r="1"/>
+                </svg>
+                <span class="nav-label">NAV</span>
+                
+                <!-- Navigation Management Dropdown -->
+                <div class="nav-management-dropdown" id="navManagementDropdown">
+                    <div class="nav-management-header">
+                        <h3>NAVIGATION MANAGEMENT</h3>
+                        <p>Drag to reorder, check to show/hide</p>
+                    </div>
+                    <div class="nav-management-list" id="navManagementList">
+                        <!-- Items populated dynamically -->
+                    </div>
+                    <div class="nav-management-actions">
+                        <button class="reset-btn" id="navResetBtn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                <path d="M3 3v5h5"/>
+                            </svg>
+                            Reset
+                        </button>
+                        <button class="save-btn" id="navSaveBtn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                            Save
+                        </button>
+                    </div>
+                    <div class="nav-management-status" id="navManagementStatus"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            {% if user.hospital %}
+            <span class="hospital-badge" id="hospital-badge-text">{{ user.hospital.name }}</span>
+            {% endif %}
+            <div class="datetime-container">
+                <span class="datetime-date" id="current-date"></span>
+                <span class="datetime-time" id="current-time"></span>
+            </div>
+
+            <div class="user-menu-container">
+                <div class="user-menu" id="user-menu-toggle">
+                    {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="Profile" class="user-avatar-img">
+                    {% else %}
+                    <div class="user-avatar">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</div>
+                    {% endif %}
+                    <span class="user-name">{{ user.get_full_name|default:user.email }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </div>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="{% url 'profile' %}" class="dropdown-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        My Profile
+                    </a>
+                    <a href="{% url 'user_settings' %}" class="dropdown-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                        </svg>
+                        User Settings
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="{% url 'logout' %}" class="dropdown-item dropdown-item-danger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m16 17 5-5-5-5" />
+                            <path d="M21 12H9" />
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        </svg>
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Sidebar -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    <nav class="mobile-nav-sidebar" id="mobile-nav-sidebar">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-title">Menu</span>
+            <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="{% url 'home' %}" class="mobile-nav-link {% if request.path == '/' %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
+            <a href="{% url 'patient_list' %}" class="mobile-nav-link {% if 'patients' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                </svg>
+                Patients
+            </a>
+            <a href="{% url 'visit_list' %}" class="mobile-nav-link {% if 'visits' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                </svg>
+                Visits
+            </a>
+            <a href="{% url 'clinical_list' %}" class="mobile-nav-link {% if 'clinical' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/>
+                </svg>
+                Clinical
+            </a>
+            <a href="{% url 'scan_tracking' %}" class="mobile-nav-link {% if 'scan' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                </svg>
+                Scans
+            </a>
+            <a href="{% url 'labels_page' %}" class="mobile-nav-link {% if request.path == '/labels/' %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/>
+                </svg>
+                Labels
+            </a>
+            <a href="{% url 'printers_page' %}" class="mobile-nav-link {% if request.path == '/ptinters/' %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>
+                </svg>
+                Printers
+            </a>
+            <a href="{% url 'queue_display' %}" class="mobile-nav-link {% if 'queue' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                </svg>
+                Queue
+            </a>
+            <a href="{% url 'lab_order_list' %}" class="mobile-nav-link {% if 'laboratory' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/>
+                </svg>
+                Laboratory
+            </a>
+            <a href="{% url 'billing_list' %}" class="mobile-nav-link {% if 'billing' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                Billing
+            </a>
+            <a href="{% url 'facility_list' %}" class="mobile-nav-link {% if 'facility' in request.path %}active{% endif %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                </svg>
+                Facility
+            </a>
+            {% if user.role in 'admin,super_admin' %}
+            <a href="/admin/" class="mobile-nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Admin
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+                <button class="alert-close">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Scripts -->
+    <script src="{% static 'vendor/tabulator/tabulator.min.js' %}"></script>
+    {% load static %}
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+    <script>
+        // Update datetime
+        function updateDateTime() {
+            const dateEl = document.getElementById('current-date');
+            const timeEl = document.getElementById('current-time');
+            if (dateEl && timeEl) {
+                const now = new Date();
+                const dateOptions = {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                };
+                const timeOptions = {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                dateEl.textContent = now.toLocaleDateString('en-US', dateOptions);
+                timeEl.textContent = now.toLocaleTimeString('en-US', timeOptions);
+            }
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+
+        // User dropdown menu toggle
+        const userMenuToggle = document.getElementById('user-menu-toggle');
+        const userDropdown = document.getElementById('user-dropdown');
+
+        if (userMenuToggle && userDropdown) {
+            userMenuToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!userMenuToggle.contains(e.target) && !userDropdown.contains(e.target)) {
+                    userDropdown.classList.remove('show');
+                }
+            });
+        }
+
+        // Format hospital name to display on two lines
+        const hospitalBadge = document.getElementById('hospital-badge-text');
+        if (hospitalBadge) {
+            const name = hospitalBadge.textContent.trim();
+            // Check if name contains "Hospital" to split at that word
+            if (name.toLowerCase().includes('hospital')) {
+                const idx = name.toLowerCase().indexOf('hospital');
+                const firstPart = name.substring(0, idx).trim();
+                const secondPart = name.substring(idx).trim();
+                hospitalBadge.innerHTML = firstPart + '<br>' + secondPart;
+            } else if (name.length > 10) {
+                // Otherwise split at the last space for long names
+                const lastSpace = name.lastIndexOf(' ');
+                if (lastSpace > 0) {
+                    hospitalBadge.innerHTML = name.substring(0, lastSpace) + '<br>' + name.substring(lastSpace + 1);
+                }
+            }
+        }
+
+        // Mobile navigation menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+        const mobileNavSidebar = document.getElementById('mobile-nav-sidebar');
+        const mobileNavClose = document.getElementById('mobile-nav-close');
+
+        function openMobileNav() {
+            if (mobileNavOverlay && mobileNavSidebar) {
+                mobileNavOverlay.classList.add('show');
+                mobileNavSidebar.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileNav() {
+            if (mobileNavOverlay && mobileNavSidebar) {
+                mobileNavOverlay.classList.remove('show');
+                mobileNavSidebar.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', openMobileNav);
+        }
+
+        if (mobileNavClose) {
+            mobileNavClose.addEventListener('click', closeMobileNav);
+        }
+
+        if (mobileNavOverlay) {
+            mobileNavOverlay.addEventListener('click', closeMobileNav);
+        }
+
+        // Close mobile nav on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileNav();
+                // Also close nav management dropdown
+                const navDropdown = document.getElementById('navManagementDropdown');
+                if (navDropdown) navDropdown.classList.remove('show');
+            }
+        });
+
+        // ===========================================
+        // NAVIGATION MANAGEMENT
+        // ===========================================
+        const NAV_PREFS_KEY = 'hms_nav_preferences';
+        const navManagement = document.getElementById('navManagement');
+        const navManagementDropdown = document.getElementById('navManagementDropdown');
+        const navManagementList = document.getElementById('navManagementList');
+        const navSaveBtn = document.getElementById('navSaveBtn');
+        const navResetBtn = document.getElementById('navResetBtn');
+        const navManagementStatus = document.getElementById('navManagementStatus');
+
+        let draggedItem = null;
+
+        if (navManagement && navManagementDropdown) {
+            // Toggle dropdown
+            navManagement.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isShowing = navManagementDropdown.classList.contains('show');
+                navManagementDropdown.classList.toggle('show', !isShowing);
+                
+                if (!isShowing) {
+                    populateNavManagementList();
+                }
+            });
+
+            // Prevent dropdown from closing when clicking inside
+            navManagementDropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!navManagement.contains(e.target) && !navManagementDropdown.contains(e.target)) {
+                    navManagementDropdown.classList.remove('show');
+                }
+            });
+
+            // Save button
+            if (navSaveBtn) {
+                navSaveBtn.addEventListener('click', saveNavPreferences);
+            }
+
+            // Reset button
+            if (navResetBtn) {
+                navResetBtn.addEventListener('click', resetNavPreferences);
+            }
+        }
+
+        function populateNavManagementList() {
+            if (!navManagementList) return;
+
+            const savedPrefs = localStorage.getItem(NAV_PREFS_KEY);
+            const prefs = savedPrefs ? JSON.parse(savedPrefs) : {};
+
+            // Get all navigation items from the menu
+            const navItems = Array.from(document.querySelectorAll('.main-nav .nav-link'));
+
+            // Sort by saved order if available
+            const maxOrder = Math.max(...Object.values(prefs).map(p => p.order !== undefined ? p.order : -1), -1);
+            const defaultOrder = maxOrder + 1000;
+
+            navItems.sort((a, b) => {
+                const hrefA = a.getAttribute('href');
+                const hrefB = b.getAttribute('href');
+                const orderA = prefs[hrefA]?.order !== undefined ? prefs[hrefA].order : (defaultOrder + navItems.indexOf(a));
+                const orderB = prefs[hrefB]?.order !== undefined ? prefs[hrefB].order : (defaultOrder + navItems.indexOf(b));
+                return orderA - orderB;
+            });
+
+            navManagementList.innerHTML = '';
+
+            navItems.forEach((item, index) => {
+                const name = item.querySelector('.nav-label')?.textContent || 'Unknown';
+                const href = item.getAttribute('href') || '';
+                const isVisible = prefs[href]?.visible !== false;
+                const iconSvg = item.querySelector('.nav-icon')?.outerHTML || '';
+
+                const listItem = document.createElement('div');
+                listItem.className = 'nav-management-item';
+                listItem.setAttribute('draggable', 'true');
+                listItem.setAttribute('data-href', href);
+                listItem.innerHTML = `
+                    <svg class="drag-handle" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/>
+                        <circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>
+                    </svg>
+                    <input type="checkbox" class="nav-checkbox" ${isVisible ? 'checked' : ''} data-href="${href}">
+                    ${iconSvg}
+                    <span class="nav-name">${name}</span>
+                `;
+
+                navManagementList.appendChild(listItem);
+
+                // Drag and drop handlers
+                listItem.addEventListener('dragstart', handleDragStart);
+                listItem.addEventListener('dragover', handleDragOver);
+                listItem.addEventListener('drop', handleDrop);
+                listItem.addEventListener('dragend', handleDragEnd);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedItem = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+
+            const afterElement = getDragAfterElement(navManagementList, e.clientY);
+            if (afterElement == null) {
+                navManagementList.appendChild(draggedItem);
+            } else {
+                navManagementList.insertBefore(draggedItem, afterElement);
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+        }
+
+        function handleDragEnd() {
+            this.classList.remove('dragging');
+            draggedItem = null;
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.nav-management-item:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function saveNavPreferences() {
+            const items = navManagementList.querySelectorAll('.nav-management-item');
+            const prefs = {};
+
+            items.forEach((item, index) => {
+                const href = item.getAttribute('data-href');
+                const checkbox = item.querySelector('.nav-checkbox');
+                prefs[href] = {
+                    order: index,
+                    visible: checkbox?.checked !== false
+                };
+            });
+
+            // Save to localStorage
+            localStorage.setItem(NAV_PREFS_KEY, JSON.stringify(prefs));
+
+            // Apply preferences
+            applyNavPreferences();
+
+            // Show status
+            showNavStatus('Changes saved');
+
+            // Close dropdown
+            navManagementDropdown.classList.remove('show');
+
+            // Save to database via UserPreferences API
+            if (typeof fetchWithCSRF === 'function') {
+                fetchWithCSRF('/api/user/preferences/', {
+                    method: 'PATCH',
+                    body: JSON.stringify({ nav_preferences: prefs })
+                }).catch(e => {});
+            }
+        }
+
+        function resetNavPreferences() {
+            localStorage.removeItem(NAV_PREFS_KEY);
+
+            // Remove inline styles
+            const inlineStyle = document.getElementById('nav-prefs-inline');
+            if (inlineStyle) inlineStyle.remove();
+
+            // Show all nav items in default order
+            document.querySelectorAll('.main-nav .nav-link').forEach(item => {
+                item.style.display = '';
+                item.style.order = '';
+            });
+
+            // Repopulate list
+            populateNavManagementList();
+
+            showNavStatus('Reset to defaults');
+        }
+
+        function applyNavPreferences() {
+            const savedPrefs = localStorage.getItem(NAV_PREFS_KEY);
+            if (!savedPrefs) return;
+
+            try {
+                const prefs = JSON.parse(savedPrefs);
+                if (Object.keys(prefs).length === 0) return;
+
+                // Update or create inline style element
+                let style = document.getElementById('nav-prefs-inline');
+                if (!style) {
+                    style = document.createElement('style');
+                    style.id = 'nav-prefs-inline';
+                    document.head.appendChild(style);
+                }
+
+                const navItems = document.querySelectorAll('.main-nav .nav-link');
+                const maxOrder = Math.max(...Object.values(prefs).map(p => p.order !== undefined ? p.order : -1), -1);
+                const defaultOrder = maxOrder + 1000;
+
+                let cssRules = '';
+
+                navItems.forEach((item, index) => {
+                    const href = item.getAttribute('href');
+                    if (href) {
+                        const escapedHref = href.replace(/[!"#$%&'()*+,.\/:;<=>?@[\\\]^`{|}~]/g, '\\$&');
+                        const pref = prefs[href];
+
+                        if (pref && pref.visible === false) {
+                            cssRules += `.main-nav .nav-link[href="${escapedHref}"] { display: none !important; }\n`;
+                        } else {
+                            const order = (pref && pref.order !== undefined) ? pref.order : (defaultOrder + index);
+                            cssRules += `.main-nav .nav-link[href="${escapedHref}"] { display: flex !important; order: ${order} !important; }\n`;
+                        }
+                    }
+                });
+
+                style.textContent = cssRules;
+            } catch (e) {
+                localStorage.removeItem(NAV_PREFS_KEY);
+            }
+        }
+
+        function showNavStatus(message) {
+            if (navManagementStatus) {
+                navManagementStatus.textContent = '● ' + message;
+                navManagementStatus.classList.add('show');
+                setTimeout(() => {
+                    navManagementStatus.classList.remove('show');
+                }, 2000);
+            }
+        }
+
+        // Apply saved preferences on page load
+        applyNavPreferences();
+    </script>
+</body>
+
+</html>

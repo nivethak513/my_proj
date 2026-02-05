@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+        </svg>
+        {{ visit.visit_number }}
+    </h1>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{% url 'visit_list' %}" class="btn btn-secondary btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+            </svg>
+            Back
+        </a>
+    </div>
+</div>
+
+<!-- Visit Overview -->
+<div class="card" style="margin-bottom: var(--spacing-md);">
+    <div class="card-header">
+        <h3 class="card-title">Visit Information</h3>
+        <span class="status-badge status-{{ visit.status }}">{{ visit.get_status_display }}</span>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <div class="detail-row">
+                <span class="detail-label">Visit Number</span>
+                <span class="detail-value">{{ visit.visit_number }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Visit Type</span>
+                <span class="detail-value">{{ visit.get_visit_type_display }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Visit Date</span>
+                <span class="detail-value">{{ visit.visit_date|date:"M d, Y" }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Hospital</span>
+                <span class="detail-value">{{ visit.hospital.name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Department</span>
+                <span class="detail-value">{{ visit.department.name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Payment Type</span>
+                <span class="detail-value">{{ visit.get_payment_type_display }}</span>
+            </div>
+            {% if visit.check_in_time %}
+            <div class="detail-row">
+                <span class="detail-label">Check-In Time</span>
+                <span class="detail-value">{{ visit.check_in_time|date:"M d, Y H:i" }}</span>
+            </div>
+            {% endif %}
+            {% if visit.check_out_time %}
+            <div class="detail-row">
+                <span class="detail-label">Check-Out Time</span>
+                <span class="detail-value">{{ visit.check_out_time|date:"M d, Y H:i" }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Patient Information -->
+<div class="card" style="margin-bottom: var(--spacing-md);">
+    <div class="card-header">
+        <h3 class="card-title">Patient Information</h3>
+        <a href="{% url 'patient_detail' visit.patient.id %}" class="btn btn-secondary btn-sm">View Patient</a>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <div class="detail-row">
+                <span class="detail-label">Patient Name</span>
+                <span class="detail-value">{{ visit.patient.full_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">MRN</span>
+                <span class="detail-value">{{ visit.patient.mrn }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Gender</span>
+                <span class="detail-value">{{ visit.patient.get_gender_display }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Date of Birth</span>
+                <span class="detail-value">{{ visit.patient.date_of_birth|date:"M d, Y" }} ({{ visit.patient.age }}
+                    years)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Phone</span>
+                <span class="detail-value">{{ visit.patient.phone|default:"-" }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clinical Information -->
+<div class="card" style="margin-bottom: var(--spacing-md);">
+    <div class="card-header">
+        <h3 class="card-title">Clinical Information</h3>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <div class="detail-row">
+                <span class="detail-label">Chief Complaint</span>
+                <span class="detail-value">{{ visit.chief_complaint|default:"-" }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Primary Diagnosis</span>
+                <span class="detail-value">{{ visit.primary_diagnosis|default:"-" }}</span>
+            </div>
+            {% if visit.attending_doctor %}
+            <div class="detail-row">
+                <span class="detail-label">Attending Doctor</span>
+                <span class="detail-value">{{ visit.attending_doctor.get_full_name }}</span>
+            </div>
+            {% endif %}
+            {% if visit.primary_nurse %}
+            <div class="detail-row">
+                <span class="detail-label">Primary Nurse</span>
+                <span class="detail-value">{{ visit.primary_nurse.get_full_name }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- For IPD: Location Information -->
+{% if visit.visit_type == 'ipd' %}
+<div class="card" style="margin-bottom: var(--spacing-md);">
+    <div class="card-header">
+        <h3 class="card-title">Location</h3>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            {% if visit.ward %}
+            <div class="detail-row">
+                <span class="detail-label">Ward</span>
+                <span class="detail-value">{{ visit.ward.name }}</span>
+            </div>
+            {% endif %}
+            {% if visit.bed %}
+            <div class="detail-row">
+                <span class="detail-label">Bed</span>
+                <span class="detail-value">{{ visit.bed.bed_number }}</span>
+            </div>
+            {% endif %}
+            {% if visit.admission_date %}
+            <div class="detail-row">
+                <span class="detail-label">Admission Date</span>
+                <span class="detail-value">{{ visit.admission_date|date:"M d, Y H:i" }}</span>
+            </div>
+            {% endif %}
+            {% if visit.expected_discharge %}
+            <div class="detail-row">
+                <span class="detail-label">Expected Discharge</span>
+                <span class="detail-value">{{ visit.expected_discharge|date:"M d, Y" }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Audit Information -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Audit Trail</h3>
+    </div>
+    <div class="card-body">
+        <div class="detail-grid">
+            <div class="detail-row">
+                <span class="detail-label">Created At</span>
+                <span class="detail-value">{{ visit.created_at|date:"M d, Y H:i" }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Created By</span>
+                <span class="detail-value">{{ visit.created_by.get_full_name|default:"-" }}</span>
+            </div>
+            {% if visit.modified_at %}
+            <div class="detail-row">
+                <span class="detail-label">Last Modified</span>
+                <span class="detail-value">{{ visit.modified_at|date:"M d, Y H:i" }}</span>
+            </div>
+            {% endif %}
+            {% if visit.modified_by %}
+            <div class="detail-row">
+                <span class="detail-label">Modified By</span>
+                <span class="detail-value">{{ visit.modified_by.get_full_name }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
