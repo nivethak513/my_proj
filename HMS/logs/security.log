@@ -1,0 +1,1096 @@
+WARNING 2026-01-28 01:25:41,997 exceptions 14617 6281228288 Security event: 403 | User: anonymous | Path: /api/patients/visits/ | Method: GET
+WARNING 2026-01-28 01:37:48,337 exceptions 16808 6156595200 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:39:48,253 exceptions 16808 6190247936 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:39:48,282 exceptions 16808 6190247936 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:39:56,635 exceptions 16808 6207074304 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:40:30,024 exceptions 16808 6190247936 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:41:01,844 exceptions 16808 6207074304 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:41:54,740 exceptions 17357 6137491456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:41:56,149 exceptions 17357 6154317824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:00,069 exceptions 17357 6137491456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:11,006 exceptions 17357 6154317824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:11,667 exceptions 17357 6137491456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:12,631 exceptions 17357 6154317824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:13,517 exceptions 17357 6137491456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:14,932 exceptions 17357 6154317824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:43,424 exceptions 17634 6157512704 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:47,132 exceptions 17634 6174339072 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:47,867 exceptions 17634 6157512704 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:42:50,138 exceptions 17634 6157512704 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:43:02,694 exceptions 17634 6191165440 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:43:31,891 exceptions 17634 6191165440 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:46:59,040 exceptions 17774 6262222848 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1042f9cd0>
+WARNING 2026-01-28 01:46:59,063 exceptions 17774 6262222848 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:47:01,580 exceptions 17774 6211743744 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104129c10>
+WARNING 2026-01-28 01:47:01,590 exceptions 17774 6211743744 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:06,927 exceptions 17774 6262222848 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041297c0>
+WARNING 2026-01-28 01:48:06,937 exceptions 17774 6262222848 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:07,688 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043b8340>
+WARNING 2026-01-28 01:48:07,711 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:08,303 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043c3760>
+WARNING 2026-01-28 01:48:08,318 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:09,403 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x10440d670>
+ERROR 2026-01-28 01:48:11,171 exceptions 17774 6262222848 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104112c70>
+WARNING 2026-01-28 01:48:11,187 exceptions 17774 6262222848 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:13,293 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043e0760>
+ERROR 2026-01-28 01:48:14,850 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104439f40>
+WARNING 2026-01-28 01:48:14,862 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:19,821 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x10439a880>
+WARNING 2026-01-28 01:48:19,836 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:20,901 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041076a0>
+WARNING 2026-01-28 01:48:20,918 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:21,886 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041eec40>
+WARNING 2026-01-28 01:48:21,907 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:48:21,909 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:25,328 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043e02e0>
+WARNING 2026-01-28 01:48:25,335 exceptions 17774 6262222848 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:48:35,071 exceptions 17774 6211743744 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x103e91730>
+WARNING 2026-01-28 01:48:35,089 exceptions 17774 6211743744 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:48:35,098 exceptions 17774 6262222848 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:06,370 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104420a90>
+ERROR 2026-01-28 01:49:33,156 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043b13a0>
+WARNING 2026-01-28 01:49:33,174 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:33,884 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x10441b310>
+WARNING 2026-01-28 01:49:33,887 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:34,521 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041ce550>
+WARNING 2026-01-28 01:49:34,533 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:35,218 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041ce8b0>
+WARNING 2026-01-28 01:49:35,233 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:36,411 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x103e8a3d0>
+WARNING 2026-01-28 01:49:36,425 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:37,405 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x103e8ac10>
+WARNING 2026-01-28 01:49:37,420 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:38,672 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1043a1f70>
+WARNING 2026-01-28 01:49:38,689 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:49:38,701 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:39,339 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104471580>
+WARNING 2026-01-28 01:49:39,359 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:41,125 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x103ddb3a0>
+WARNING 2026-01-28 01:49:41,144 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:44,524 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1041c8d90>
+WARNING 2026-01-28 01:49:44,544 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:45,405 exceptions 17774 6228570112 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x103e91550>
+WARNING 2026-01-28 01:49:45,416 exceptions 17774 6228570112 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:49,165 exceptions 17774 6194917376 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x104420580>
+WARNING 2026-01-28 01:49:49,177 exceptions 17774 6194917376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:49:50,007 exceptions 17774 6279049216 Unhandled exception: name 'ApplicationSettings' is not defined | Path: /api/settings/global/ | View: <core.api_views.WrappedAPIView object at 0x1044ca790>
+WARNING 2026-01-28 01:49:50,026 exceptions 17774 6279049216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:50:09,121 exceptions 18841 6132084736 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:50:09,139 exceptions 18841 6165737472 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-01-28 01:51:27,036 exceptions 18971 6133805056 Unhandled exception: stats() takes 1 positional argument but 2 were given | Path: /api/laboratory/radiology-orders/stats/ | View: <laboratory.api_views.RadiologyOrderViewSet object at 0x107331ee0>
+WARNING 2026-01-28 01:52:33,320 exceptions 19296 6208221184 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:14,631 exceptions 19296 6174568448 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:15,188 exceptions 19296 6208221184 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:15,819 exceptions 19296 6208221184 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:16,622 exceptions 19296 6157742080 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:19,345 exceptions 19296 6157742080 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:19,346 exceptions 19296 6225047552 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 01:53:26,992 exceptions 19296 6174568448 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:33,389 exceptions 21857 6132559872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:33,392 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:40,816 exceptions 21857 6199865344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:46,605 exceptions 21857 6199865344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:46,611 exceptions 21857 6132559872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:48,026 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:56,412 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:56,414 exceptions 21857 6183038976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:01:58,053 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:02:10,862 exceptions 21857 6132559872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:02:10,869 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:02:28,054 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:02:55,187 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:22,287 exceptions 21857 6132559872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:22,298 exceptions 21857 6149386240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:24,395 exceptions 21857 6216691712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:27,321 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:30,867 exceptions 21857 6132559872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:31,971 exceptions 21857 6149386240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:31,973 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:46,585 exceptions 21857 6216691712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:03:47,716 exceptions 21857 6216691712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:04:09,182 exceptions 21857 6166212608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:09:23,755 exceptions 24093 6205173760 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:09:42,663 exceptions 24672 6169817088 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 02:10:13,194 exceptions 24687 6189445120 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 20:36:12,095 exceptions 2606 6141440000 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-28 20:36:12,103 exceptions 2606 6141440000 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-28 20:36:12,129 exceptions 2606 6158266368 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-28 20:36:12,133 exceptions 2606 6158266368 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-28 20:36:29,470 exceptions 2606 6208745472 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-28 20:36:29,492 exceptions 2606 6208745472 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-28 20:36:33,828 exceptions 2606 6175092736 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 20:43:18,381 exceptions 3050 6202945536 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:03,428 exceptions 3283 6180057088 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:09,652 exceptions 3283 6180057088 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:10,738 exceptions 3283 6213709824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:12,985 exceptions 3283 6213709824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:12,988 exceptions 3283 6230536192 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:48,138 exceptions 3283 6230536192 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:01:49,136 exceptions 3283 6196883456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:08:11,982 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:08:12,542 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:14:30,623 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:15:17,013 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:16:38,480 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:16:47,746 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:18:18,759 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:19:23,412 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:19:35,735 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:24:12,195 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:24:13,702 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:26:52,081 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:27:12,053 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:27:20,278 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:27:28,618 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:28:38,296 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:28:58,840 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:29:07,884 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:29:10,640 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:29:32,811 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:29:38,990 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:29:42,358 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:30:45,655 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:30:57,225 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:31:06,375 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:31:52,342 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:31:53,929 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:31:55,566 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:31:55,569 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:33:58,122 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:35:32,714 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:35:46,520 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:36:25,952 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:37:00,760 exceptions 3482 6287847424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:38:46,058 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:39:07,928 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:39:15,560 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:43:02,991 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:43:38,602 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:43:44,333 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:43:59,895 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:44:05,993 exceptions 3482 6287847424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:44:10,060 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:46:10,118 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:46:11,159 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:46:12,237 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:47:33,878 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:47:47,914 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:49:24,656 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:49:46,649 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:49:49,729 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:50:02,691 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:54:48,068 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:55:11,113 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:55:44,342 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:55:47,794 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:55:49,794 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:57:43,136 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:06,714 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:11,105 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:14,140 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:14,153 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:47,082 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:51,379 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 21:58:55,276 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:00:09,856 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:00:25,346 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:00:56,475 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:01:05,722 exceptions 3482 6287847424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:01:16,970 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:01:21,098 exceptions 3482 6237368320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:02:33,260 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:02:40,765 exceptions 3482 6287847424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:02:42,326 exceptions 3482 6287847424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:02:42,334 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:02:45,774 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:03:02,733 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:03:12,473 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:03:13,941 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:03:14,983 exceptions 3482 6254194688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:04:19,505 exceptions 3482 6220541952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:04:34,473 exceptions 3482 6203715584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-28 22:04:46,552 exceptions 3482 6271021056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:34:17,496 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 19:34:17,509 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 19:34:33,260 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:40:41,564 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:42:14,965 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:42:25,189 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:42:30,709 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:42:31,615 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:43:15,178 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:44:30,839 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:46:14,207 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:32,512 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:35,263 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:36,521 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:37,275 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:39,345 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:40,251 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:41,138 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:41,144 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:52:42,711 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:04,154 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:05,130 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:06,279 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:06,288 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:11,548 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:31,015 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:31,552 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:32,262 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:32,265 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:56,302 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:57,042 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:58,025 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:58,760 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:54:58,787 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:55:19,553 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:56:15,693 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:56:16,690 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:56:17,816 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:56:17,823 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:57:17,245 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:57:17,255 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:05,337 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:28,193 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:28,207 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:32,955 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:56,457 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 19:58:56,457 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:29:20,072 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:29:20,081 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:52:00,601 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:52:00,606 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:52:33,348 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:46,647 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:46,653 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:49,360 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:53,103 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:54,753 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:55,526 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:52:57,194 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:53:00,194 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:53:01,396 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:53:01,414 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:53:02,701 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:53:27,785 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:53:27,807 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:53:44,707 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:53:44,716 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:54:28,170 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:54:28,179 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:54:56,026 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-29 20:54:56,042 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-29 20:55:13,092 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:56:11,004 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:56:43,369 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:56:44,586 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:56:46,429 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:56:46,434 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:03,188 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:25,551 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:25,564 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:26,902 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:27,765 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:31,141 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:57:39,219 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:58:33,034 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 20:59:55,353 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:17,148 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:29,528 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:38,109 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:38,119 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:41,227 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:43,394 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:00:43,401 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:06:51,182 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:06:51,898 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:07:00,418 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:07:01,702 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:07:06,009 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:07:06,663 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:17,270 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:26,254 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:28,520 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:30,348 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:31,963 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:32,739 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:38,401 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:52,030 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:53,812 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:08:55,998 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:17,080 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:25,255 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:30,745 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:54,850 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:58,516 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:59,396 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:09:59,411 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:03,425 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:09,903 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:09,910 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:12,307 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:33,224 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:33,919 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:36,287 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:36,293 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:37,476 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:10:46,747 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:02,462 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:02,470 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:03,710 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:19,977 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:28,799 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:28,807 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:30,873 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:40,878 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:11:57,787 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:18,056 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:20,159 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:20,771 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:20,778 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:21,992 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:26,010 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:29,692 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:29,704 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:31,240 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:33,492 exceptions 2492 6125449216 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:13:33,498 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:05,097 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:28,607 exceptions 2492 6159101952 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:28,619 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:31,723 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:48,682 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:23:53,463 exceptions 2492 6175928320 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:24:11,580 exceptions 2492 6192754688 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:25:01,810 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:25:05,307 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:25:05,312 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:26:24,291 exceptions 2492 6142275584 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:27:27,742 exceptions 2492 6209581056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:27:57,155 exceptions 4809 6197620736 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:28:20,227 exceptions 4829 6123450368 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:28:31,602 exceptions 4837 6198226944 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:31:16,729 exceptions 4869 6163427328 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:20,189 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:21,673 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:27,061 exceptions 4869 6163427328 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:27,065 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:29,259 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:40,611 exceptions 4869 6180253696 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:40,616 exceptions 4869 6163427328 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:33:42,606 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:11,221 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:11,227 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:11,230 exceptions 4869 6213906432 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:11,248 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:13,369 exceptions 4869 6163427328 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:13,374 exceptions 4869 6213906432 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:13,379 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:13,402 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:21,068 exceptions 4869 6180253696 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:24,604 exceptions 4869 6180253696 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:24,606 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:24,610 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:24,625 exceptions 4869 6180253696 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:37:52,773 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:03,805 exceptions 4869 6163427328 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:17,749 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:30,436 exceptions 4869 6197080064 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:30,446 exceptions 4869 6213906432 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:35,210 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:35,221 exceptions 4869 6180253696 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:35,227 exceptions 4869 6129774592 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:35,241 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-29 21:38:38,717 exceptions 4869 6146600960 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:07:44,417 exceptions 14883 6150221824 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 22:07:44,422 exceptions 14883 6150221824 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 22:07:44,429 exceptions 14883 6150221824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 22:07:44,432 exceptions 14883 6150221824 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 22:09:03,650 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 22:09:03,671 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 22:09:48,719 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 22:09:48,729 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 22:09:53,876 exceptions 14883 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:11:18,869 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:13:16,357 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:14:30,501 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:14:49,176 exceptions 14883 6251180032 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:14:53,831 exceptions 14883 6251180032 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:14:58,138 exceptions 14883 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:14:59,922 exceptions 14883 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:15:45,632 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:15:46,969 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:15:48,500 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:16:42,653 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:17:34,766 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:00,395 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:05,717 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:11,129 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:11,144 exceptions 14883 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:22,788 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:22,789 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:22,797 exceptions 14883 6251180032 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:22,810 exceptions 14883 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:18:24,841 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:19:35,576 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:20:53,645 exceptions 14883 6251180032 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:08,299 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:09,060 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:10,790 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:15,332 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:23,518 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:26,543 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:27,473 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:28,315 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:29,646 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:21:30,451 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:24:25,308 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:25:32,038 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:28:33,937 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:28:33,966 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:28:34,936 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:28:35,960 exceptions 14883 6234353664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:29:51,300 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:32:59,349 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:33:05,237 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:33:06,577 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:33:54,239 exceptions 14883 6183874560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:33:55,033 exceptions 14883 6133395456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:34:08,283 exceptions 14883 6200700928 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:34:16,235 exceptions 14883 6167048192 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:35:00,200 exceptions 14883 6167048192 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:39:49,723 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:43:12,237 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:43:23,752 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:43:24,739 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:46:59,187 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:53:01,571 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:54:27,690 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 22:54:34,584 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:22,749 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:23,743 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:24,528 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:28,238 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:28,247 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:01:51,677 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:26,915 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:36,012 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:41,818 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:43,987 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:43,994 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:43,996 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:44,005 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:51,114 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:02:59,782 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:10,638 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:20,444 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:29,001 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:29,745 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:30,462 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:30,473 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:38,379 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:03:47,809 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:41,484 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:41,488 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:49,873 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:51,426 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:53,370 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:57,059 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:57,068 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:57,069 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:04:57,082 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:06,586 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:06,587 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:48,319 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:48,322 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:48,325 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:05:48,336 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:14,006 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:37,673 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:47,233 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:48,708 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:49,334 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:53,118 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:06:53,122 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:05,357 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:05,360 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:05,363 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:05,381 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:06,860 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:30,728 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:07:34,005 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:15:29,950 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:15:53,650 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:15:56,025 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:15:58,900 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:17,754 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:19,615 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:38,787 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:48,762 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:49,450 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:49,459 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:16:52,127 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:15,242 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:22,493 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:24,110 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:24,900 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:25,819 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:33,293 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:34,474 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:35,062 exceptions 21199 6136655872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:35,064 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:17:37,923 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:18:23,561 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:20:48,394 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:20:48,399 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:20:48,403 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:20:48,421 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:20:58,123 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:21:21,414 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:21:47,379 exceptions 21199 6220787712 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:25:43,183 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:25:44,058 exceptions 21199 6153482240 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:25:45,339 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:25:45,965 exceptions 21199 6203961344 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:27:47,028 exceptions 21199 6187134976 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:30:30,147 exceptions 21199 6170308608 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:27,439 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:27,440 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:27,440 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:27,474 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:33,137 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:31:36,140 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 23:31:36,151 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 23:31:41,673 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 23:31:41,678 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 23:31:52,426 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 23:31:52,435 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 23:31:56,277 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:34:15,316 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:34:31,693 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:34:48,152 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:35:02,886 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:35:04,556 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:35:04,563 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:35:06,855 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:23,863 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:34,517 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:34,517 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:34,520 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:34,562 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:38,868 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:38,876 exceptions 22177 6275870720 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:40,459 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:41,075 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:39:41,730 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:40:05,135 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-01-31 23:40:05,161 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-01-31 23:40:26,142 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:40:43,784 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:40:43,786 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:40:43,787 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:40:43,805 exceptions 22177 6242217984 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:04,533 exceptions 22177 6208565248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:07,724 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:07,726 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:28,029 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:28,661 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:28,670 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:31,266 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:31,292 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:32,006 exceptions 22177 6259044352 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:42:32,955 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:43:49,637 exceptions 22177 6191738880 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:49:18,181 exceptions 22177 6225391616 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:26,032 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:29,951 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:33,416 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:38,354 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:52,850 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:54,854 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:50:59,862 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:23,027 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:37,400 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:43,194 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:45,869 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:54,067 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:51:58,121 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:52:06,080 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:52:10,130 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:09,867 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:13,364 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:13,365 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:13,366 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:13,385 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:13,395 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:37,290 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:55,725 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:55,730 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:55,731 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:55,754 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:55,754 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:58,769 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:59,425 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:59,434 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:59,435 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:59,447 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:53:59,459 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:07,204 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:17,829 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:17,834 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:17,836 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:17,855 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:17,858 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:31,752 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:32,939 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:32,941 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:32,945 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:32,956 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:32,960 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:54:37,884 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:11,757 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:11,761 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:11,761 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:11,786 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:11,801 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,080 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,960 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,962 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,965 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,980 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:25,986 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:29,018 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:38,461 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:38,467 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:38,470 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:38,480 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:55:38,487 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:56:36,377 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:56:43,013 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:56:45,646 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:04,594 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:24,307 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:24,310 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:24,314 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:24,332 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:24,339 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,072 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,940 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,944 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,949 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,958 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:26,971 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:27,871 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:39,660 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:40,527 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:40,538 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:40,540 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:40,548 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:40,579 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:41,225 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:41,984 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:41,993 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:41,994 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:42,007 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:42,018 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:42,848 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:55,430 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:55,432 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:55,440 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:55,453 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:55,462 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:57:58,076 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:58:04,807 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-01-31 23:58:13,642 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:00:56,479 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:01:42,713 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:01:53,619 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:01:56,263 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:02:46,842 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:02:51,548 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:02:54,359 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:02:57,456 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:13,214 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:20,132 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:30,000 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:32,403 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:45,476 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:52,063 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:03:58,489 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:04:11,640 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:05:27,647 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:06:06,664 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:07:33,764 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:08:52,258 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:41,414 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:41,419 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:41,422 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:41,432 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:41,434 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:09:43,446 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:12:27,980 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:12:27,981 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:12:27,981 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:12:27,996 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:12:28,001 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:49,632 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:49,635 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:49,636 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:49,658 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:49,659 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:13:50,938 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:18,900 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:22,860 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:25,448 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:29,597 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:29,602 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:29,604 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:29,621 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:29,626 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:34,778 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:35,665 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:35,676 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:35,678 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:35,689 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:35,699 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:36,820 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:40,874 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:42,543 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:47,267 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:48,056 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:14:48,761 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:36,236 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:36,245 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:36,248 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:36,260 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:36,264 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:37,416 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:39,598 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:39,603 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:39,610 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:39,622 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:39,632 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:41,373 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:41,988 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:41,992 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:41,993 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:42,003 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:42,013 exceptions 22541 6214119424 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:44,139 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:46,367 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:46,372 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:46,374 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:46,392 exceptions 22541 6281424896 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:46,396 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:47,964 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:48,576 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:15:50,141 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:15,633 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:16,721 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:17,678 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:18,687 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:19,399 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:28,324 exceptions 22541 6247772160 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:17:39,033 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:18:04,171 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:18:08,846 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:18:35,899 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:18:57,503 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:02,693 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:22,322 exceptions 22541 6197293056 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:38,846 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:40,655 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:48,695 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:20:50,904 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:21:45,599 exceptions 22541 6230945792 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-01 00:21:53,553 exceptions 22541 6264598528 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:12:46,236 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-03 19:12:46,247 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-03 19:12:59,051 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:04,655 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:04,661 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:04,665 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:04,675 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:04,679 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,157 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,831 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,842 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,843 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,866 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:13:07,871 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:25,576 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:32,848 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:34,120 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:38,907 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:38,909 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:42,334 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:42,337 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:42,340 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:14:42,362 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:15:06,871 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:25,742 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:27,638 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,181 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,694 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,695 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,702 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,718 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:16:28,725 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:36,239 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:36,250 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:36,290 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:36,291 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:36,292 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:39,854 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:40,489 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:44,076 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:17:45,222 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:11,571 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:11,583 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:11,585 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:11,605 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:11,607 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:12,970 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:12,978 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:12,982 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:13,023 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:18:13,024 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:19:50,666 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:19:50,676 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:19:50,683 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:19:50,707 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:19:50,708 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:23,473 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:51,569 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:51,577 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:55,232 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:55,244 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:55,248 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:55,302 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:20:58,013 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:21:20,965 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:21:22,563 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:21:24,414 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:21:55,284 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:22:28,967 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:03,105 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:03,117 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:03,118 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:03,129 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:07,356 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:08,260 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:20,883 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:35,714 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:35,715 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:35,715 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:35,745 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:35,750 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:39,032 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:41,614 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:43,696 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:45,535 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:54,148 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:54,152 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:54,152 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:54,185 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:54,191 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:23:58,799 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:08,575 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:09,832 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:11,300 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:11,308 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:11,308 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:11,337 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:11,347 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:16,863 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:17,791 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:20,584 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:29,415 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:31,582 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:31,594 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:31,595 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:31,612 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:24:31,624 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:08,692 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:09,284 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:10,316 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:10,325 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:10,328 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:10,371 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:10,386 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:13,617 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:14,129 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:17,542 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:17,552 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:17,559 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:17,573 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:17,578 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:19,249 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:21,251 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:21,260 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:21,263 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:21,279 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:21,298 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:25:24,334 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:27:03,077 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:27:03,597 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:27:08,804 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:27:17,624 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:28:36,303 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:00,933 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:01,929 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:05,310 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:05,313 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:05,316 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:05,346 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:05,353 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:09,854 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:28,288 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:28,289 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:28,293 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:28,317 exceptions 3943 6261321728 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:28,324 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:30,232 exceptions 3943 6194016256 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:29:56,183 exceptions 3943 6278148096 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:08,854 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:08,861 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:08,864 exceptions 3943 6210842624 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:08,885 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:08,898 exceptions 3943 6244495360 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:13,961 exceptions 3943 6227668992 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:21,599 exceptions 4081 6177665024 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:22,607 exceptions 4081 6160838656 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:35,912 exceptions 4081 6160838656 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:30:46,722 exceptions 4081 6211317760 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+WARNING 2026-02-03 19:31:09,364 exceptions 4081 6160838656 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: PATCH
+ERROR 2026-02-03 20:24:48,493 exceptions 10640 6169309184 Unhandled exception: no such table: hms_printers | Path: /api/printing/printers/ | View: <printing.api_views.PrinterViewSet object at 0x107733e80>
+ERROR 2026-02-03 20:24:48,499 exceptions 10640 6152482816 Unhandled exception: no such table: hms_print_jobs | Path: /api/printing/jobs/ | View: <printing.api_views.PrintJobViewSet object at 0x107a870a0>
+ERROR 2026-02-03 20:24:48,501 exceptions 10640 6219788288 Unhandled exception: no such table: hms_print_logs | Path: /api/printing/logs/ | View: <printing.api_views.PrintLogViewSet object at 0x1079354f0>
+ERROR 2026-02-03 20:24:59,899 exceptions 10640 6135656448 Unhandled exception: no such table: hms_labels | Path: /api/printing/labels/ | View: <printing.api_views.LabelTemplateViewSet object at 0x107bbb370>
+ERROR 2026-02-03 20:25:23,998 exceptions 10640 6135656448 Unhandled exception: no such table: hms_printers | Path: /api/printing/printers/ | View: <printing.api_views.PrinterViewSet object at 0x107bbbd90>
+ERROR 2026-02-03 20:25:24,014 exceptions 10640 6186135552 Unhandled exception: no such table: hms_print_logs | Path: /api/printing/logs/ | View: <printing.api_views.PrintLogViewSet object at 0x107b8fa00>
+ERROR 2026-02-03 20:25:24,027 exceptions 10640 6219788288 Unhandled exception: no such table: hms_print_jobs | Path: /api/printing/jobs/ | View: <printing.api_views.PrintJobViewSet object at 0x107710d00>
+ERROR 2026-02-03 20:25:24,965 exceptions 10640 6169309184 Unhandled exception: no such table: hms_labels | Path: /api/printing/labels/ | View: <printing.api_views.LabelTemplateViewSet object at 0x107713d90>
+ERROR 2026-02-03 20:25:53,716 exceptions 10640 6169309184 Unhandled exception: no such table: hms_printers | Path: /api/printing/printers/ | View: <printing.api_views.PrinterViewSet object at 0x107ba1430>
+ERROR 2026-02-03 20:25:53,721 exceptions 10640 6202961920 Unhandled exception: no such table: hms_print_jobs | Path: /api/printing/jobs/ | View: <printing.api_views.PrintJobViewSet object at 0x10770e700>
+ERROR 2026-02-03 20:25:53,730 exceptions 10640 6135656448 Unhandled exception: no such table: hms_print_logs | Path: /api/printing/logs/ | View: <printing.api_views.PrintLogViewSet object at 0x1077131c0>
+ERROR 2026-02-03 20:25:54,302 exceptions 10640 6152482816 Unhandled exception: no such table: hms_labels | Path: /api/printing/labels/ | View: <printing.api_views.LabelTemplateViewSet object at 0x107b757f0>
+ERROR 2026-02-03 20:26:03,486 exceptions 10640 6135656448 Unhandled exception: no such table: hms_print_jobs | Path: /api/printing/jobs/ | View: <printing.api_views.PrintJobViewSet object at 0x107a3a910>
+ERROR 2026-02-03 20:26:03,518 exceptions 10640 6135656448 Unhandled exception: no such table: hms_print_logs | Path: /api/printing/logs/ | View: <printing.api_views.PrintLogViewSet object at 0x107ba1490>
+ERROR 2026-02-03 20:26:03,527 exceptions 10640 6152482816 Unhandled exception: no such table: hms_printers | Path: /api/printing/printers/ | View: <printing.api_views.PrinterViewSet object at 0x1077131c0>
+ERROR 2026-02-03 20:28:19,565 exceptions 10640 6202961920 Unhandled exception: no such table: hms_labels | Path: /api/printing/labels/ | View: <printing.api_views.LabelTemplateViewSet object at 0x107ba7760>
+ERROR 2026-02-03 20:30:45,937 exceptions 11527 6216593408 Unhandled exception: no such table: hms_labels | Path: /api/ptinters/labels/ | View: <ptinters.api_views.LabelTemplateViewSet object at 0x103a7e4f0>
+ERROR 2026-02-03 20:30:48,456 exceptions 11527 6233419776 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1037adf10>
+ERROR 2026-02-03 20:30:48,474 exceptions 11527 6216593408 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x103ceb340>
+ERROR 2026-02-03 20:30:48,488 exceptions 11527 6283898880 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x10214f1f0>
+ERROR 2026-02-03 20:35:17,639 exceptions 12126 6191673344 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1071bac40>
+ERROR 2026-02-03 20:35:17,646 exceptions 12126 6208499712 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1078d0e20>
+ERROR 2026-02-03 20:35:17,657 exceptions 12126 6242152448 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1076c8040>
+ERROR 2026-02-03 20:35:23,168 exceptions 12126 6158020608 Unhandled exception: no such table: hms_labels | Path: /api/labels/labels/ | View: <labels.api_views.LabelTemplateViewSet object at 0x105d36460>
+ERROR 2026-02-03 20:36:11,287 exceptions 12126 6208499712 Unhandled exception: no such table: hms_labels | Path: /api/labels/labels/ | View: <labels.api_views.LabelTemplateViewSet object at 0x1077904f0>
+ERROR 2026-02-03 20:36:13,971 exceptions 12126 6225326080 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1078efac0>
+ERROR 2026-02-03 20:36:13,989 exceptions 12126 6208499712 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1075e30a0>
+ERROR 2026-02-03 20:36:13,998 exceptions 12126 6242152448 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1079c7a30>
+ERROR 2026-02-03 20:36:16,047 exceptions 12126 6158020608 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1079c74f0>
+ERROR 2026-02-03 20:36:16,052 exceptions 12126 6191673344 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x107669f40>
+ERROR 2026-02-03 20:36:16,083 exceptions 12126 6174846976 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1076e9af0>
+ERROR 2026-02-03 20:36:23,160 exceptions 12126 6174846976 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1078ec4c0>
+ERROR 2026-02-03 20:36:23,169 exceptions 12126 6191673344 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1078c94c0>
+ERROR 2026-02-03 20:36:23,190 exceptions 12126 6208499712 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1076cfc10>
+ERROR 2026-02-03 20:36:32,427 exceptions 12126 6158020608 Unhandled exception: no such table: hms_labels | Path: /api/labels/labels/ | View: <labels.api_views.LabelTemplateViewSet object at 0x1078b6790>
+ERROR 2026-02-03 20:36:35,118 exceptions 12126 6158020608 Unhandled exception: no such table: hms_labels | Path: /api/labels/labels/ | View: <labels.api_views.LabelTemplateViewSet object at 0x1078c15e0>
+ERROR 2026-02-03 20:37:29,298 exceptions 12126 6225326080 Unhandled exception: no such table: hms_labels | Path: /api/labels/labels/ | View: <labels.api_views.LabelTemplateViewSet object at 0x107d0fc40>
+ERROR 2026-02-03 20:37:32,602 exceptions 12126 6174846976 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x10769cd30>
+ERROR 2026-02-03 20:37:32,607 exceptions 12126 6225326080 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1078f6fa0>
+ERROR 2026-02-03 20:37:32,626 exceptions 12126 6208499712 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1078f6f70>
+ERROR 2026-02-03 20:37:34,200 exceptions 12126 6191673344 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1079dd070>
+ERROR 2026-02-03 20:37:34,200 exceptions 12126 6158020608 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1078f6e80>
+ERROR 2026-02-03 20:37:34,228 exceptions 12126 6191673344 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1078ef190>
+ERROR 2026-02-03 20:37:42,649 exceptions 12126 6208499712 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x107790c10>
+ERROR 2026-02-03 20:37:42,664 exceptions 12126 6225326080 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x107669f40>
+ERROR 2026-02-03 20:37:42,719 exceptions 12126 6208499712 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1076d67f0>
+ERROR 2026-02-03 20:43:06,523 exceptions 12126 6174846976 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x107c7cb80>
+ERROR 2026-02-03 20:43:06,551 exceptions 12126 6258978816 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1077a2370>
+ERROR 2026-02-03 20:43:06,558 exceptions 12126 6242152448 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1076ddb50>
+ERROR 2026-02-03 20:47:13,876 exceptions 13341 6162755584 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x110486340>
+ERROR 2026-02-03 20:47:13,895 exceptions 13341 6246887424 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1104991f0>
+ERROR 2026-02-03 20:47:13,897 exceptions 13341 6196408320 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1104677f0>
+ERROR 2026-02-03 20:47:37,068 exceptions 13341 6230061056 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x110740160>
+ERROR 2026-02-03 20:47:37,092 exceptions 13341 6179581952 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x11075adf0>
+ERROR 2026-02-03 20:47:37,106 exceptions 13341 6213234688 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x11075a250>
+ERROR 2026-02-03 20:47:38,584 exceptions 13341 6230061056 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1102516a0>
+ERROR 2026-02-03 20:47:38,611 exceptions 13341 6213234688 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1040b1190>
+ERROR 2026-02-03 20:47:38,633 exceptions 13341 6179581952 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x110770220>
+ERROR 2026-02-03 20:47:49,677 exceptions 13341 6213234688 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1104908e0>
+ERROR 2026-02-03 20:47:49,687 exceptions 13341 6230061056 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1106b4280>
+ERROR 2026-02-03 20:47:49,723 exceptions 13341 6196408320 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1106ba7f0>
+ERROR 2026-02-03 20:48:28,653 exceptions 13341 6179581952 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x11027ceb0>
+ERROR 2026-02-03 20:48:28,674 exceptions 13341 6213234688 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x1107565e0>
+ERROR 2026-02-03 20:48:28,680 exceptions 13341 6246887424 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x1107703a0>
+ERROR 2026-02-03 20:48:30,440 exceptions 13341 6246887424 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x107d40f10>
+ERROR 2026-02-03 20:48:30,461 exceptions 13341 6230061056 Unhandled exception: no such table: hms_print_jobs | Path: /api/ptinters/jobs/ | View: <ptinters.api_views.PrintJobViewSet object at 0x11024c640>
+ERROR 2026-02-03 20:48:30,466 exceptions 13341 6213234688 Unhandled exception: no such table: hms_print_logs | Path: /api/ptinters/logs/ | View: <ptinters.api_views.PrintLogViewSet object at 0x110499730>
+ERROR 2026-02-03 20:49:22,057 exceptions 13341 6246887424 Unhandled exception: no such table: hms_printers | Path: /api/ptinters/printers/ | View: <ptinters.api_views.PrinterViewSet object at 0x1102684f0>
+ERROR 2026-02-03 21:59:24,489 exceptions 21642 6288535552 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/recent-visits-table/ | View: <settings.api_views.WrappedAPIView object at 0x102f957f0>
+ERROR 2026-02-03 21:59:26,016 exceptions 21642 6254882816 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/print-logs-table/ | View: <settings.api_views.WrappedAPIView object at 0x1035bc340>
+ERROR 2026-02-03 21:59:26,038 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x10357aa60>
+ERROR 2026-02-03 21:59:26,044 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/print-jobs-table/ | View: <settings.api_views.WrappedAPIView object at 0x103a60b50>
+ERROR 2026-02-03 21:59:31,593 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x103575b20>
+ERROR 2026-02-03 21:59:32,314 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x103a269d0>
+ERROR 2026-02-03 21:59:32,866 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x103a60dc0>
+ERROR 2026-02-03 21:59:33,451 exceptions 21642 6204403712 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x1035804f0>
+WARNING 2026-02-03 22:02:42,409 exceptions 22386 6184923136 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-03 22:02:42,414 exceptions 22386 6184923136 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+ERROR 2026-02-03 22:02:44,032 exceptions 22386 6218575872 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/recent-visits-table/ | View: <settings.api_views.WrappedAPIView object at 0x10789bf40>
+ERROR 2026-02-03 22:03:00,639 exceptions 22386 6218575872 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/print-logs-table/ | View: <settings.api_views.WrappedAPIView object at 0x107d2b9d0>
+ERROR 2026-02-03 22:03:00,645 exceptions 22386 6168096768 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/print-jobs-table/ | View: <settings.api_views.WrappedAPIView object at 0x107e56130>
+ERROR 2026-02-03 22:03:00,678 exceptions 22386 6168096768 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x107d4e400>
+ERROR 2026-02-03 22:03:01,076 exceptions 22386 6168096768 Unhandled exception: no such table: hms_user_settings | Path: /api/settings/user-settings/printers-table/ | View: <settings.api_views.WrappedAPIView object at 0x107c5cc40>
+WARNING 2026-02-04 01:48:56,982 exceptions 50145 6230372352 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 01:48:56,989 exceptions 50145 6280851456 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 01:49:23,287 exceptions 50145 6179893248 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 01:49:23,368 exceptions 50145 6179893248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+ERROR 2026-02-04 01:51:58,027 exceptions 50324 6203879424 Unhandled exception: Invalid field name(s) given in select_related: 'created_by', 'modified_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x105d35310>
+ERROR 2026-02-04 01:52:00,308 exceptions 50324 6220705792 Unhandled exception: Invalid field name(s) given in select_related: 'created_by', 'modified_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x105e44040>
+WARNING 2026-02-04 01:57:54,791 exceptions 52334 6233387008 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 01:57:54,836 exceptions 52334 6250213376 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 05:37:18,405 exceptions 5294 6172143616 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 05:37:18,461 exceptions 5294 6155317248 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 05:45:27,696 exceptions 5294 6306754560 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 05:45:27,701 exceptions 5294 6306754560 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+ERROR 2026-02-04 05:45:50,807 exceptions 5294 6340407296 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x107439eb0>
+ERROR 2026-02-04 05:47:30,887 exceptions 5294 6306754560 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x1070a1310>
+ERROR 2026-02-04 05:49:04,573 exceptions 6875 6271807488 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x1038ee2b0>
+ERROR 2026-02-04 05:51:26,043 exceptions 6875 6204502016 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x103ae1bb0>
+ERROR 2026-02-04 05:51:31,269 exceptions 6875 6271807488 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x103ae1820>
+ERROR 2026-02-04 05:51:34,179 exceptions 6875 6254981120 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x103bdd070>
+ERROR 2026-02-04 05:53:01,300 exceptions 6934 6154514432 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x1078224f0>
+ERROR 2026-02-04 05:53:08,131 exceptions 6934 6154514432 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x10781b640>
+ERROR 2026-02-04 05:53:42,743 exceptions 6934 6154514432 Unhandled exception: Invalid field name(s) given in select_related: 'modified_by', 'created_by'. Choices are: deleted_by, version_parent, visit, patient, hospital, generated_by, finalized_by | Path: /api/billing/invoices/ | View: <billing.api_views.InvoiceViewSet object at 0x105cdc850>
+WARNING 2026-02-04 05:53:58,126 exceptions 6934 6221819904 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 05:53:58,135 exceptions 6934 6221819904 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 05:59:22,672 exceptions 6959 6271823872 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 05:59:22,704 exceptions 6959 6271823872 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 05:59:59,525 exceptions 6959 6170865664 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 05:59:59,560 exceptions 6959 6170865664 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-04 06:00:30,458 exceptions 6959 6221344768 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-04 06:00:30,479 exceptions 6959 6221344768 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 05:34:55,626 exceptions 4795 6200766464 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-05 05:34:55,732 exceptions 4795 6200766464 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 05:34:55,935 exceptions 4795 6200766464 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET
+WARNING 2026-02-05 05:44:08,518 exceptions 23766 6220558336 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-05 05:44:08,626 exceptions 23766 6220558336 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 05:44:08,828 exceptions 23766 6220558336 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET
+WARNING 2026-02-05 05:46:36,101 exceptions 23766 6170079232 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-05 05:46:36,208 exceptions 23766 6170079232 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 05:46:36,413 exceptions 23766 6170079232 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET
+WARNING 2026-02-05 05:57:16,547 exceptions 23766 6254211072 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-05 05:57:16,654 exceptions 23766 6254211072 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 05:57:16,857 exceptions 23766 6254211072 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET
+WARNING 2026-02-05 19:06:26,842 exceptions 3049 6217527296 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-05 19:06:26,950 exceptions 3049 6217527296 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-05 19:06:27,151 exceptions 3049 6217527296 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET
+WARNING 2026-02-06 05:45:51,176 exceptions 3395 6227472384 Security event: 403 | User: anonymous | Path: /api/settings/global/ | Method: GET
+WARNING 2026-02-06 05:45:51,282 exceptions 3395 6227472384 Security event: 403 | User: anonymous | Path: /api/user/preferences/ | Method: GET
+WARNING 2026-02-06 05:45:51,483 exceptions 3395 6227472384 Security event: 403 | User: anonymous | Path: /api/lookup/ | Method: GET

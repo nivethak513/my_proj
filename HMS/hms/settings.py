@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'ptinters.apps.PtintersConfig',
     'labels.apps.LabelsConfig',
     'visits.apps.VisitsConfig',
+    'appointments.apps.AppointmentsConfig',
     'queue_app.apps.QueueConfig',
     'scans.apps.ScansConfig',
 ]

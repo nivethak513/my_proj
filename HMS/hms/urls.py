@@ -28,6 +28,7 @@ urlpatterns = [
     path('api/labels/', include('labels.urls')),
     path('api/settings/', include('settings.urls')),
     path('api/visits/', include('visits.urls')),
+    path('api/appointments/', include('appointments.urls')),
     path('api/queue/', include('queue_app.urls')),
     path('api/scans/', include('scans.urls')),
     
