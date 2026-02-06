@@ -52,6 +52,36 @@
                 <option value="inactive">Inactive</option>
                 <option value="deceased">Deceased</option>
             </select>
+            <button class="btn btn-secondary btn-sm patient-toolbar-btn" id="view-patient-btn" disabled title="View Patient">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                View
+            </button>
+            <button class="btn btn-secondary btn-sm patient-toolbar-btn" id="appointment-patient-btn" disabled title="Book appointment">
+                <img src="/media/svg_icons/calendar-range.svg" alt="" width="14" height="14" style="display: block;">
+                Appointments
+            </button>
+            <button class="btn btn-secondary btn-sm patient-toolbar-btn" id="clinical-patient-btn" disabled title="Clinical">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 2v2" />
+                    <path d="M5 2v2" />
+                    <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+                    <path d="M8 15a6 6 0 0 0 12 0v-3" />
+                    <circle cx="20" cy="10" r="2" />
+                </svg>
+                Clinical
+            </button>
+            <button class="btn btn-primary btn-sm patient-toolbar-btn" id="token-patient-btn" disabled title="Generate Token">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                    <path d="M13 5v2" />
+                    <path d="M13 17v2" />
+                    <path d="M13 11v2" />
+                </svg>
+                Token
+            </button>
             <button class="btn btn-secondary btn-sm" id="print-label-btn" disabled>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -193,6 +223,9 @@
                                     <circle cx="12" cy="12" r="3" />
                                 </svg>
                             </button>
+                            <button class="btn btn-sm btn-secondary" onclick="openAppointments('${data.id}')" title="Book appointment">
+                                <img src="/media/svg_icons/calendar-range.svg" alt="Appointment" width="14" height="14" style="display: block;">
+                            </button>
                             <button class="btn btn-sm btn-secondary" onclick="openClinical('${data.id}')" title="Clinical">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M11 2v2" />
@@ -246,11 +279,25 @@
         let selectedPatient = null;
         const printButton = document.getElementById('print-label-btn');
         const clearButton = document.getElementById('clear-selection-btn');
+        const viewBtn = document.getElementById('view-patient-btn');
+        const appointmentBtn = document.getElementById('appointment-patient-btn');
+        const clinicalBtn = document.getElementById('clinical-patient-btn');
+        const tokenBtn = document.getElementById('token-patient-btn');
+
+        function setToolbarForSelection(patient) {
+            const hasSelection = !!patient;
+            [printButton, viewBtn, appointmentBtn, clinicalBtn, tokenBtn].forEach(function (btn) {
+                if (btn) {
+                    btn.disabled = !hasSelection;
+                    btn.classList.toggle('btn-disabled', !hasSelection);
+                }
+            });
+            clearButton.style.display = hasSelection ? 'inline-flex' : 'none';
+        }
+
         table.on("rowSelectionChanged", function (data) {
             selectedPatient = data && data.length ? data[0] : null;
-            printButton.disabled = !selectedPatient;
-            printButton.classList.toggle('btn-disabled', !selectedPatient);
-            clearButton.style.display = selectedPatient ? 'inline-flex' : 'none';
+            setToolbarForSelection(selectedPatient);
         });
 
         table.on("rowClick", function (e, row) {
@@ -263,6 +310,19 @@
 
         clearButton.addEventListener('click', function () {
             table.deselectRow();
+        });
+
+        if (viewBtn) viewBtn.addEventListener('click', function () {
+            if (selectedPatient) viewPatient(selectedPatient.id);
+        });
+        if (appointmentBtn) appointmentBtn.addEventListener('click', function () {
+            if (selectedPatient) openAppointments(selectedPatient.id);
+        });
+        if (clinicalBtn) clinicalBtn.addEventListener('click', function () {
+            if (selectedPatient) openClinical(selectedPatient.id);
+        });
+        if (tokenBtn) tokenBtn.addEventListener('click', function () {
+            if (selectedPatient) generateToken(selectedPatient.id);
         });
 
         const modal = document.getElementById('print-label-modal');
@@ -357,6 +417,10 @@
 
     function viewPatient(id) {
         window.location.href = '/patients/' + id + '/';
+    }
+
+    function openAppointments(patientId) {
+        window.location.href = '/appointments/?patient=' + encodeURIComponent(patientId);
     }
 
     function openClinical(patientId) {

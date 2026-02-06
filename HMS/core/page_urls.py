@@ -23,6 +23,8 @@ urlpatterns = [
     
     # Visit pages
     path('', include('visits.page_urls')),
+    # Appointment pages
+    path('', include('appointments.page_urls')),
     
     # Token Queue pages
     path('', include('queue_app.page_urls')),
