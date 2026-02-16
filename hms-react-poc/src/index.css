@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 195 20% 97%;
+    --foreground: 200 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 10%;
+
+    --primary: 187 97% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 184 40% 92%;
+    --secondary-foreground: 187 97% 20%;
+
+    --muted: 195 15% 93%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 172 100% 33%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 195 20% 80%;
+    --input: 195 20% 80%;
+    --ring: 187 97% 28%;
+
+    --radius: 0.5rem;
+
+    /* Medical palette extensions */
+    --medical-teal: 187 97% 28%;
+    --medical-teal-light: 184 70% 77%;
+    --medical-teal-mid: 178 55% 52%;
+    --medical-emerald: 163 97% 39%;
+    --medical-cyan: 178 93% 39%;
+
+    /* Clinical status */
+    --status-success: 152 69% 38%;
+    --status-success-foreground: 0 0% 100%;
+    --status-warning: 38 92% 50%;
+    --status-warning-foreground: 0 0% 10%;
+    --status-critical: 0 84% 60%;
+    --status-critical-foreground: 0 0% 100%;
+    --status-info: 210 100% 52%;
+    --status-info-foreground: 0 0% 100%;
+
+    /* Sidebar */
+    --sidebar-background: 200 30% 12%;
+    --sidebar-foreground: 195 15% 80%;
+    --sidebar-primary: 172 100% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 25% 18%;
+    --sidebar-accent-foreground: 195 15% 95%;
+    --sidebar-border: 200 20% 20%;
+    --sidebar-ring: 172 100% 33%;
+    --sidebar-muted: 200 15% 40%;
+
+    /* Chart colors */
+    --chart-1: 187 97% 28%;
+    --chart-2: 172 100% 33%;
+    --chart-3: 163 97% 39%;
+    --chart-4: 178 55% 52%;
+    --chart-5: 184 70% 77%;
+  }
+
+  .dark {
+    --background: 200 30% 8%;
+    --foreground: 195 15% 95%;
+    --card: 200 25% 12%;
+    --card-foreground: 195 15% 95%;
+    --popover: 200 25% 12%;
+    --popover-foreground: 195 15% 95%;
+    --primary: 172 100% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 20% 18%;
+    --secondary-foreground: 195 15% 90%;
+    --muted: 200 15% 16%;
+    --muted-foreground: 195 10% 55%;
+    --accent: 178 93% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 15% 30%;
+    --input: 200 15% 30%;
+    --ring: 172 100% 33%;
+    --sidebar-background: 200 35% 6%;
+    --sidebar-foreground: 195 15% 80%;
+    --sidebar-primary: 172 100% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 30% 12%;
+    --sidebar-accent-foreground: 195 15% 95%;
+    --sidebar-border: 200 20% 14%;
+    --sidebar-ring: 172 100% 33%;
+    --sidebar-muted: 200 10% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .medical-gradient {
+    background: linear-gradient(135deg, hsl(187 97% 28%), hsl(172 100% 33%));
+  }
+
+  .medical-gradient-light {
+    background: linear-gradient(135deg, hsl(184 70% 77% / 0.3), hsl(172 100% 33% / 0.1));
+  }
+
+  .status-badge-success {
+    @apply bg-[hsl(var(--status-success)/0.1)] text-[hsl(var(--status-success))] border-[hsl(var(--status-success)/0.2)];
+  }
+
+  .status-badge-warning {
+    @apply bg-[hsl(var(--status-warning)/0.1)] text-[hsl(var(--status-warning))] border-[hsl(var(--status-warning)/0.2)];
+  }
+
+  .status-badge-critical {
+    @apply bg-[hsl(var(--status-critical)/0.1)] text-[hsl(var(--status-critical))] border-[hsl(var(--status-critical)/0.2)];
+  }
+
+  .status-badge-info {
+    @apply bg-[hsl(var(--status-info)/0.1)] text-[hsl(var(--status-info))] border-[hsl(var(--status-info)/0.2)];
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+}
