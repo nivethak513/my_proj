@@ -1,5 +1,5 @@
 .env
-hms-react-poc/node_modules/
+hms-react-poc/node_modules/*
 .venv
 .pytest_cache/
 __pycache__/
