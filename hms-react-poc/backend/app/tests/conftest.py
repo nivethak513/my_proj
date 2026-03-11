@@ -19,7 +19,7 @@ from app.auth.dependencies import get_current_user
 
 TEST_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL",
-    "postgresql+asyncpg://postgres:Nivetha17@localhost:5432/hms_db_test",
+    "postgresql+asyncpg://postgres:Nivetha17@localhost:5432/hms_db",
 )
 
 class FakeUser:

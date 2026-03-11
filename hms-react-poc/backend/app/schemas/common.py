@@ -1,6 +1,6 @@
 """Common Pydantic schemas: pagination, sorting, standard responses."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import Optional, List, Any, Generic, TypeVar
 import uuid
 from datetime import datetime, date, time
@@ -37,7 +37,7 @@ class PatientBase(BaseModel):
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     full_name: Optional[str] = None
-    date_of_birth: Optional[str] = None
+    date_of_birth: Optional[date] = None
     age: Optional[int] = None
     gender: Optional[str] = None
     phone: Optional[str] = None
@@ -55,9 +55,16 @@ class PatientBase(BaseModel):
     insurance_id: Optional[str] = None
     status: str = "active"
     department: Optional[str] = None
-    last_visit: Optional[str] = None
+    last_visit: Optional[date] = None
     created_by: Optional[str] = None
     modified_by: Optional[str] = None
+
+    @field_validator('date_of_birth', 'last_visit', mode='before')
+    @classmethod
+    def parse_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class PatientCreate(PatientBase):
@@ -70,7 +77,7 @@ class PatientUpdate(BaseModel):
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     full_name: Optional[str] = None
-    date_of_birth: Optional[str] = None
+    date_of_birth: Optional[date] = None
     age: Optional[int] = None
     gender: Optional[str] = None
     phone: Optional[str] = None
@@ -88,15 +95,20 @@ class PatientUpdate(BaseModel):
     insurance_id: Optional[str] = None
     status: Optional[str] = None
     department: Optional[str] = None
-    last_visit: Optional[str] = None
+    last_visit: Optional[date] = None
     created_by: Optional[str] = None
     modified_by: Optional[str] = None
+
+    @field_validator('date_of_birth', 'last_visit', mode='before')
+    @classmethod
+    def parse_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class PatientOut(PatientBase):
     id: uuid.UUID
-    date_of_birth: Optional[date] = None
-    last_visit: Optional[date] = None
     created_at: datetime
     updated_at: datetime
 
@@ -114,10 +126,17 @@ class VisitBase(BaseModel):
     status: str = "open"
     department: Optional[str] = None
     doctor: Optional[str] = None
-    visit_date: Optional[str] = None
+    visit_date: Optional[date] = None
     ward: Optional[str] = None
     bed: Optional[str] = None
     payment_type: Optional[str] = None
+
+    @field_validator('visit_date', mode='before')
+    @classmethod
+    def parse_visit_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class VisitCreate(VisitBase):
@@ -131,10 +150,17 @@ class VisitUpdate(BaseModel):
     status: Optional[str] = None
     department: Optional[str] = None
     doctor: Optional[str] = None
-    visit_date: Optional[str] = None
+    visit_date: Optional[date] = None
     ward: Optional[str] = None
     bed: Optional[str] = None
     payment_type: Optional[str] = None
+
+    @field_validator('visit_date', mode='before')
+    @classmethod
+    def parse_visit_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class VisitOut(VisitBase):
@@ -513,12 +539,19 @@ class InvoiceBase(BaseModel):
     patient_name: Optional[str] = None
     mrn: Optional[str] = None
     visit_number: Optional[str] = None
-    invoice_date: Optional[str] = None
+    invoice_date: Optional[date] = None
     total_amount: float = 0
     amount_paid: float = 0
     balance_due: float = 0
     status: str = "draft"
     payment_type: Optional[str] = None
+
+    @field_validator('invoice_date', mode='before')
+    @classmethod
+    def parse_invoice_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class InvoiceCreate(InvoiceBase):
@@ -548,8 +581,15 @@ class PaymentBase(BaseModel):
     patient_name: Optional[str] = None
     amount: float
     payment_method: Optional[str] = None
-    payment_date: Optional[str] = None
+    payment_date: Optional[date] = None
     status: str = "completed"
+
+    @field_validator('payment_date', mode='before')
+    @classmethod
+    def parse_payment_date(cls, v):
+        if isinstance(v, str):
+            return date.fromisoformat(v)
+        return v
 
 
 class PaymentCreate(PaymentBase):
